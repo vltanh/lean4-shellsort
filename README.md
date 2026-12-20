@@ -12,7 +12,7 @@ $$
 \mathbb E X = \Omega_K\!\left(np\,n^{1/(p-1)}\right).
 $$
 
-**Status** — Research draft, December 19, 2026. The proofs are in the manuscript. The Python and C++ checks cover finite instances. This revision contains no Lean formalization.
+**Status** — Research draft, December 19, 2026. Both asymptotic counterexamples have Lean proofs. The lower bound is partially formalized. See the [Lean results](#lean-results) for the exact scope.
 
 ## Reading guide
 
@@ -22,6 +22,25 @@ $$
 - Sections 7–8 treat individual tables, including three passes, limited input sets, and separated large gaps.
 - Section 9 addresses a prescribed number of passes for actual comparisons. The upper construction in Theorem 9.1 and the existence assertion in Corollary 9.4 use the fixed-input randomized-table theorem of Du and Wan. The counterexamples in Section 3 do not need that work.
 - Section 10 and Appendix A give remaining questions and finite checks.
+
+## Lean results
+
+The project pins Lean 4.24.0 and mathlib. With elan installed, run the following from the repository root.
+
+```sh
+lake exe cache get
+lake build
+```
+
+All names below are in the `Shellsort` namespace.
+
+- [Claim.lean](Shellsort/Claim.lean) checks the two-exchange trace on 20 keys by kernel reduction. `Claim.cycle_lengths` and `Claim.unique_shortest` prove the same-sign representation statements for every $k\ge 5$.
+- [Chains.lean](Shellsort/Chains.lean) defines a pass by chain order statistics and counts exchanges by chain inversions. It proves preservation of earlier gap orders. [Pratt.lean](Shellsort/Pratt.lean) bounds the cost of the truncated Pratt suffix.
+- [Counterexample.lean](Shellsort/Counterexample.lean) proves `counterexample` and `mean_separation`. For any natural multiplier $C$ and minimum input size $N$, a valid table above that size satisfies $C X<np$ on every input. The latter theorem compares the mean directly against the real ratio sum.
+- [Series.lean](Shellsort/Series.lean) proves `half_counterexample` over **all permutations** of $2m$ keys. The conclusion clears the denominator of the uniform mean. For every $C,N$ it gives $2m\ge N$ and $C\mathbb E X<2mp$ with maximum gap $m$. Each nonunit gap has a smaller gap at least half as large. Strict descent then gives the adjacent ratio bound. The proof uses $r=2^k$, $m=r^2+1$, and the strict cutoff $4h<2m$. [Triangle.lean](Shellsort/Triangle.lean) and [Rotation.lean](Shellsort/Rotation.lean) prove a necessary ballot condition and the upper probability $1/(d+1)$ by rotating the input columns. [Half.lean](Shellsort/Half.lean) sums over chains. This proof suffices for the separation without deriving the exact Catalan probability or the sharp growth rate in the paper.
+- [PassBound.lean](Shellsort/PassBound.lean) proves `Trace.pass_bound` with the finite constant $1/48$ from the scalar recurrence, per-pass displacement charges and the displacement estimate in Section 5. The theorem explicitly requires a `Trace`. Deriving such a trace for the actual uniform execution remains a separate proof obligation.
+
+The order-statistic definition and the inversion count are the mathematical model used by the paper. The executable insertion code in Claim.lean is a separate check. The project does not prove a general implementation refinement theorem.
 
 ## Typesetting
 
