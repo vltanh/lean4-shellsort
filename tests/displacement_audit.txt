@@ -1,0 +1,5 @@
+k=5 N=5 X_per_pass=[1, 1, 0] N/(2X)=1.25
+k=16 N=16 X_per_pass=[1, 1, 0] N/(2X)=4.0
+k=64 N=64 X_per_pass=[1, 1, 0] N/(2X)=16.0
+k=256 N=256 X_per_pass=[1, 1, 0] N/(2X)=64.0
+Both failures confirmed for every k from 5 to 256.

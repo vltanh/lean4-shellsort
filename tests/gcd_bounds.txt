@@ -1,0 +1,9 @@
+n permutations gap_tables pairs
+2 2 1 2
+3 6 2 12
+4 24 4 96
+5 120 8 960
+6 720 16 11520
+7 5040 32 161280
+8 40320 64 2580480
+All tests passed. Total permutation/table pairs: 2754350

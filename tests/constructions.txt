@@ -1,0 +1,18 @@
+d permutations final_swaps probability
+0 2 1 1/2
+1 24 4 1/6
+2 720 72 1/10
+3 40320 2880 1/14
+4 3628800 201600 1/18
+Full-width runs 700, central comparisons checked 1943200
+n prefix tail comparisons n_times_total_passes
+256 16 16 4806 8192
+1024 32 27 30668 60416
+4096 64 40 178525 425984
+16384 128 55 975337 2998272
+65536 256 73 5127730 21561344
+262144 512 94 26235620 158859264
+1048576 1024 117 130357682 1196425216
+Same-sign displacement checks passed for k=4,...,1024.
+Marking argument cases checked 1396052
+All checks passed.

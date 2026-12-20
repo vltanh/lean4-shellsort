@@ -1,0 +1,17 @@
+k n binary_patterns crossing_patterns permutation_probability
+1 6 4 1 1/2
+2 12 16 1 1/6
+3 18 64 2 1/10
+4 24 256 5 1/14
+5 30 1024 14 1/18
+6 36 4096 42 1/22
+7 42 16384 132 1/26
+8 48 65536 429 1/30
+9 54 262144 1430 1/34
+10 60 1048576 4862 1/38
+11 66 4194304 16796 1/42
+12 72 16777216 58786 1/46
+Local patterns across window sizes 22369620
+Local pattern / position / exterior combinations 134217720
+Suffix binary inputs checked 2097120
+All identities verified.

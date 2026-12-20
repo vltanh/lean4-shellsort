@@ -1,0 +1,14 @@
+n prefixes binary_input_prefix_pairs permutation_table_pairs
+2 2 8 2
+3 4 32 12
+4 8 128 96
+5 16 512 960
+6 32 2048 11520
+7 64 8192 161280
+8 128 32768 2580480
+9 256 131072 0
+10 512 524288 0
+11 1024 2097152 0
+12 2048 8388608 0
+Total 4094 11184808 2754350
+All tests passed at thresholds 1/4, 1/2, 3/4.
