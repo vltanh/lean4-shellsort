@@ -12,7 +12,7 @@ $$
 \mathbb E X = \Omega_K\!\left(np\,n^{1/(p-1)}\right).
 $$
 
-**Status** — Research draft, December 19, 2026. Both asymptotic counterexamples have Lean proofs. The lower bound is partially formalized. See the [Lean results](#lean-results) for the exact scope.
+**Status** — Research draft, December 19, 2026. Both counterexamples and the finite pass-count lower bound have Lean proofs. See the [Lean results](#lean-results) for the exact scope.
 
 ## Reading guide
 
@@ -30,6 +30,7 @@ The project pins Lean 4.24.0 and mathlib. With elan installed, run the following
 ```sh
 lake exe cache get
 lake build
+lake env lean tests/Axioms.lean
 ```
 
 All names below are in the `Shellsort` namespace.
@@ -37,10 +38,35 @@ All names below are in the `Shellsort` namespace.
 - [Claim.lean](Shellsort/Claim.lean) checks the two-exchange trace on 20 keys by kernel reduction. `Claim.cycle_lengths` and `Claim.unique_shortest` prove the same-sign representation statements for every $k\ge 5$.
 - [Chains.lean](Shellsort/Chains.lean) defines a pass by chain order statistics and counts exchanges by chain inversions. It proves preservation of earlier gap orders. [Pratt.lean](Shellsort/Pratt.lean) bounds the cost of the truncated Pratt suffix.
 - [Counterexample.lean](Shellsort/Counterexample.lean) proves `counterexample` and `mean_separation`. For any natural multiplier $C$ and minimum input size $N$, a valid table above that size satisfies $C X<np$ on every input. The latter theorem compares the mean directly against the real ratio sum.
-- [Series.lean](Shellsort/Series.lean) proves `half_counterexample` over **all permutations** of $2m$ keys. The conclusion clears the denominator of the uniform mean. For every $C,N$ it gives $2m\ge N$ and $C\mathbb E X<2mp$ with maximum gap $m$. Each nonunit gap has a smaller gap at least half as large. Strict descent then gives the adjacent ratio bound. The proof uses $r=2^k$, $m=r^2+1$, and the strict cutoff $4h<2m$. [Triangle.lean](Shellsort/Triangle.lean) and [Rotation.lean](Shellsort/Rotation.lean) prove a necessary ballot condition and the upper probability $1/(d+1)$ by rotating the input columns. [Half.lean](Shellsort/Half.lean) sums over chains. This proof suffices for the separation without deriving the exact Catalan probability or the sharp growth rate in the paper.
-- [PassBound.lean](Shellsort/PassBound.lean) proves `Trace.pass_bound` with the finite constant $1/48$ from the scalar recurrence, per-pass displacement charges and the displacement estimate in Section 5. The theorem explicitly requires a `Trace`. Deriving such a trace for the actual uniform execution remains a separate proof obligation.
+- [Series.lean](Shellsort/Series.lean) proves `half_counterexample` over **all permutations** of $2m$ keys. The conclusion clears the denominator of the uniform mean. [Separation.lean](Shellsort/Separation.lean) proves `half_separation` directly in the paper’s real-valued ratio scale for every positive constant. For every $C,N$ it gives $2m\ge N$ and $C\mathbb E X<2mp$ with maximum gap $m$. Each nonunit gap has a smaller gap at least half as large. Strict descent then gives the adjacent ratio bound. The proof uses $r=2^k$, $m=r^2+1$, and the strict cutoff $4h<2m$. [Triangle.lean](Shellsort/Triangle.lean) and [Rotation.lean](Shellsort/Rotation.lean) prove a necessary ballot condition and the upper probability $1/(d+1)$ by rotating the input columns. [Half.lean](Shellsort/Half.lean) sums over chains. This proof suffices for the separation without deriving the exact Catalan probability or the sharp growth rate in the paper.
 
-The order-statistic definition and the inversion count are the mathematical model used by the paper. The executable insertion code in Claim.lean is a separate check. The project does not prove a general implementation refinement theorem.
+### Strengthened exchange lower bound
+
+[Uniform.lean](Shellsort/Uniform.lean) proves **Uncertainty.uniform_bound**. For $n\ge64$ and $q=p-1\ge2$, the mean exchange count over all $n!$ input permutations satisfies
+
+$$
+\mathbb E X \ \ge\ \frac{nq}{48}
+\left((n/64)^{1/(2q)}-1\right)^2.
+$$
+
+[LogPasses.lean](Shellsort/LogPasses.lean) gives an explicit version of the asymptotic result. For $n\ge4096$, $K>0$ and $3\le p\le K\log n$, `Uncertainty.logarithmic_pass_bound` gives
+
+$$
+\mathbb E X \ \ge\ \frac{np\,n^{1/(p-1)}}{6144(4K+1)^2}.
+$$
+
+The execution hypothesis is `Plan n 0 (input n) q X`. It describes a single nonincreasing sequence of positive integer gaps ending at one. `X` maps each permutation to its total number of exchanges. An array is represented by all its rank cuts, with a one for a key of rank less than the cut. At every pass, the same sequence of gap exchanges must implement the chain sort at every cut of that input. Sorting preserves the count on each chain and places its ones first. The model permits extra exchanges. It includes no independence, uncertainty, displacement or expected-cost assumptions on intermediate arrays.
+
+The proof takes a discrete route through Sections 5 and 6.
+
+1. [Sampling.lean](Shellsort/Sampling.lean) and [Draws.lean](Shellsort/Draws.lean) start with independent uniform integer draws. Resampling a coordinate proves the count variance. Sorting by draw with an index tie-break and averaging over relabelings of the input slots recovers the uniform permutation mean.
+2. [Transport.lean](Shellsort/Transport.lean) shows that a chain sort preserves both coordinatewise order and domination by a shifted word. A single rotation witnesses decreasing marginal probabilities through the whole table.
+3. [Association.lean](Shellsort/Association.lean) applies the FKG inequality and performs the convex replacement on a pair of independent copies. [Moments.lean](Shellsort/Moments.lean) uses $2a^3|x|\ge3a^2x^2-x^4$ to evaluate the resulting bound.
+4. [Interlace.lean](Shellsort/Interlace.lean) compares two residue classes by deleting a maximum of one class and injecting the remaining indices into the other. [SortedBits.lean](Shellsort/SortedBits.lean) proves the one-pass inequality $U^+\ge U/\sqrt{1+6U/h}$.
+5. [Cuts.lean](Shellsort/Cuts.lean) bounds the decrease in total threshold error from one exchange by $2h$. [Execution.lean](Shellsort/Execution.lean) handles the final sorted word. [Bridge.lean](Shellsort/Bridge.lean) uses the cuts from $\lfloor n/4\rfloor$ to $\lfloor3n/4\rfloor$ and subtracts an allowance for the fluctuation in their counts.
+6. [PassBound.lean](Shellsort/PassBound.lean) turns the resulting scalar trace into the finite bound, including the case where uncertainty stays above $\sqrt n$ until the last pass.
+
+The upper bounds use the order-statistic and inversion-count definition of cost. The lower bound quantifies over exchange executions. The project does not formally identify those two models or prove that a particular implementation realizes them. The executable example in Claim.lean is a separate check. The tail estimates and the other theorems in Sections 7–9 remain manuscript results.
 
 ## Typesetting
 

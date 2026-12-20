@@ -1,3 +1,3 @@
 import Shellsort.Claim
-import Shellsort.Series
-import Shellsort.PassBound
+import Shellsort.Separation
+import Shellsort.LogPasses
