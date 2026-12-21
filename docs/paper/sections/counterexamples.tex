@@ -1,0 +1,196 @@
+\section{Counterexamples to the gap-ratio assertion}\label{sec:counter}
+We use two initial blocks followed by a common type of sorting suffix.
+Table~\ref{tab:costs} gives the costs of the complete tables. In both
+cases $\V(H)\ge np$ and $p\sim\sqrt n$.
+\begin{table}[ht]
+\caption{Two ways to violate the ratio bound. Here $n=2m$ and $r=\floor{\sqrt n}$.}
+\label{tab:costs}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+First $r$ gaps & $C$ on every input & $\E X$\\
+\midrule
+$n-1,\ldots,n-r$ & $O(n\log^2 n)$ & $O(n\log^2 n)$\\
+$m,m-1,\ldots,m-r+1$ & $\Theta(n^{3/2})$ & $O(n\log^2 n)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A short disproof on every input}
+For a real cutoff $u$ with $n/4\le u\le n$ and $n>4$, let $P(u)$
+be the decreasing list of positive integers $2^a3^b<u$ with
+$a,b\ge0$ integers. It has $O(\log^2 n)$ terms, ending in~1.
+
+\begin{lemma}[Truncated Pratt table]\label{lem:suffix}
+On any input, each pass of $P(u)$ uses at most $6n$ comparisons.
+The same per-pass bound holds for its members when other gaps are
+inserted in decreasing order.
+\end{lemma}
+\begin{proof}
+Say that an array is $k$-ordered when $A_i\le A_{i+k}$ whenever
+both positions exist. Sorting the $h$-chains preserves this relation
+\cite{Pratt,Poonen}. To verify it, pad the array on the left by
+$-\infty$ and on the right by $+\infty$. Compare the padded array
+with its translate by $k$. On each $h$-chain, sort a common finite
+segment containing all finite entries of both arrays. Order statistics
+preserve coordinatewise inequalities. Padding stays in place, and
+translation permutes the chains. This proves preservation.
+
+For $h\ge n/12$, every chain has length $\ell\le12$ and costs at most
+$\binom{\ell}{2}\le 11\ell/2$ comparisons. For $h<n/12$, the earlier
+gaps $2h,3h$ are in $P(u)$. Every integer at least two is a sum of
+twos and threes. The two preserved orders therefore exclude every
+inversion at chain distance at least two. At most $n-h$ inversions
+remain. Apply \eqref{eq:cost}.
+\end{proof}
+
+Set $r=\floor{\sqrt n}$ and prefix $P(n/4)$ by the gaps
+$n-1,n-2,\ldots,n-r$. Gap $n-j$ consists of $j$ pairs and singletons.
+The prefix costs exactly $r(r+1)/2$ comparisons. Thus on every input
+\begin{equation}\label{eq:head}
+              X\le C=O(n\log^2 n)=o(np),
+              \qquad p=r+O(\log^2 n).
+\end{equation}
+Since $np\le\V(H)$, we have $X=o(\V(H))$ uniformly in the input.
+This disproves the claimed exchange lower bound by itself. It also
+shows why counting $np$ visits in place of key comparisons changes the
+large-pass problem.
+
+\subsection{A block of gaps near half the length}\label{sec:triangle}
+Let $n=2m$. Start with $r$ consecutive gaps $m,m-1,\ldots,m-r+1$,
+where $1\le r\le m/3$. Denote the two halves of the array by
+$L_1,\ldots,L_m$ and $R_1,\ldots,R_m$. At pass $d$, starting with $d=0$,
+the gap is $m-d$. Its chains consist of $2d$ triples and the $m-3d$ pairs given by
+\begin{equation}\label{pairs}
+              (L_i,R_{i-d}),\qquad 2d+1\le i\le m-d .
+\end{equation}
+Indeed, the $2d$ chains starting at positions $1$ through $2d$ have
+three entries. The remaining starting positions give \eqref{pairs}.
+
+\begin{lemma}\label{catalan}
+Each pair in \eqref{pairs} exchanges its keys with probability $1/(4d+2)$.
+\end{lemma}
+\begin{proof}
+Put $j=i-d$. The current comparison has a triangular set of predecessors.
+On the columns $j,\ldots,i$ consider the comparators $(L_u,R_v)$
+for $j\le v\le u\le i$, scheduled in increasing order of $u-v$.
+Every comparator is an actual two-key chain at its pass. Indeed, for $s=u-v$
+we have $v\ge j>d\ge s$ and $u\le i\le m-d\le m-s$.
+For any earlier pass $s'<s$, the slot $L_u$ is paired with
+$R_{u-s'}$ and $R_v$ with $L_{v+s'}$. Both pairs lie in the triangle
+by the same inequalities.
+Thus the last comparison depends only on these $2d+2$ original keys.
+
+Reorder the triangle by increasing row $u$, and within a row by
+decreasing $v$. This preserves the order on each wire, so it computes
+the same comparisons. Cut the keys at any threshold into low and high.
+In row $u$, a high $L_u$ consumes the most recent still-low $R_v$
+with $v\le u$, if any. A low $L_u$ consumes none. A consumed right position stays high. Equivalently read
+\[
+             R_j,L_j,R_{j+1},L_{j+1},\ldots,R_i,L_i.
+\]
+Push on a low $R$, pop on a high $L$ if possible, and ignore the other
+symbols. The last comparator swaps across the threshold exactly when
+the first push is matched to the final pop.
+
+This requires low $R_j$, high $L_i$, and an interior walk with steps
+$+1$ on low $R$, $-1$ on high $L$, and zero otherwise, staying
+nonnegative and ending at zero. Therefore exactly $d$ interior keys
+are low. Any actual swap crosses some threshold, and thresholding
+commutes with compare-exchange. Hence it suffices to test the cut
+after the $(d+1)$st smallest of the $2d+2$ keys.
+
+In an interior prefix of length $a$ there are $\ceil{a/2}$ symbols $L$.
+The walk height is the number of low keys minus $\ceil{a/2}$. Thus nonnegativity is equivalent to having at least as many lows as
+highs in every interior prefix. Coding lows as opening parentheses and
+highs as closing ones gives exactly the balanced words of length $2d$. Reflecting through the first negative step
+of a bad walk gives $\binom{2d}{d+1}$ bad words out of $\binom{2d}{d}$.
+The difference is $\binom{2d}{d}/(d+1)$. Every subset of
+$d+1$ low positions is equally likely, so the probability is
+\[
+              \frac{\binom{2d}{d}}{(d+1)\binom{2d+2}{d+1}}
+              =\frac{1}{4d+2}.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:block}
+The number $X_{\rm pre}$ of exchanges in the block satisfies
+\[
+  \E X_{\rm pre}
+   =\sum_{d=0}^{r-1}\frac{m-3d}{4d+2}+E_r
+   =\frac n8\log r+O(n+r^2),\qquad 0\le E_r\le 3r(r-1).
+\]
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{catalan} on each of the $m-3d$ pairs. Each of the
+$2d$ triples contributes at most three exchanges. Sum over $d$ and use
+$\sum_{d<r}(4d+2)^{-1}=\frac14\log r+O(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:failure}]
+Take $r=\floor{\sqrt n}$ and append $P(m-r+1)$. The prefix contributes
+$(n/16)\log n+O(n)$ exchanges in expectation. By Lemma~\ref{lem:suffix}
+the suffix contributes $O(n\log^2 n)$ on every input. All powers of two
+up to $m$ occur in the table. Thus every successive ratio is at most
+two, including $n/h_1=2$. It follows that $np\le\V(H)\le 2np$.
+By \eqref{eq:cost}, every pass costs at least $n/2$ comparisons. The
+prefix chains have length at most three and the suffix costs
+$O(n\log^2 n)$ comparisons, giving $C=\Theta(n^{3/2})$. Finally
+\[
+        \Prob\{X\ge c\V(H)\}
+              \le \frac{\E X}{c\V(H)}
+              = O_c\!\left(\frac{\log^2 n}{\sqrt n}\right).
+              \qedhere
+\]
+\end{proof}
+
+No pass in these examples is redundant on every input. Indeed, for
+any chosen gap $h$, transpose the endpoints of an interval of $h+1$
+consecutive ranks in the identity. All inversions have span at most $h$.
+The larger gaps do nothing and the $h$-pass exchanges the endpoints.
+
+\subsection{Truncating one infinite set}
+Take $M_1=16$, $M_{j+1}=2^{M_j}$.
+Use all $2^a3^b$ and all integer blocks
+$[M_j-\floor{\sqrt{2M_j}}+1,M_j]$. For length $n$ use all distinct members
+at most $n/2$ in decreasing order. At $n=2M_j$, write $m=M_j$.
+For $j\ge2$ the first block encountered is exactly the prefix in Theorem~\ref{th:failure}. No future
+block reaches this cutoff. The remaining $2^a3^b$ gaps cost $O(n)$ each
+by Lemma~\ref{lem:suffix}, even with intervening passes.
+
+Any extra gap $h$ from an older block is at most $M_{j-1}=\log_2 m$.
+Let $P,Q$ be the smallest powers of 2 and 3 strictly exceeding $h$.
+They are earlier gaps and $PQ\le6h^2$. Every $D\ge PQ$ equals
+$aP+bQ$ with $a,b\ge0$, by choosing $0\le b<P$ with $bQ\equiv D\pmod P$.
+The two preserved orders rule out all inversions at those distances.
+In an $h$-chain there are therefore at most $6h$ possible inverted
+successors per key. This gap costs at most $6nh$ exchanges, summing to $O(n\log^2 n)$ over the extra gaps.
+Along this subsequence all successive ratios, including $n/h_1$, are
+at most two since all powers of two up to $m$ occur. Yet $\E X=o(\V(H))$.
+
+\subsection{Two failures of the displacement representation}
+In \cite[Definition 1 and Claim 2]{V}, a displacement is represented
+as a minimum number of gap steps, all of the same sign. Let $N$ be
+the sum of these minima. Claim 2(i) gives $N\le2X$, and Claim 2(ii)
+bounds the multiplicity of gap $h_i$ strictly below $h_{i-1}/h_i$.
+The following checks illustrate both difficulties independently of
+the average-case proofs.
+
+Take $k\ge5$, $n=4k$, $g=2k-2$ and gaps $(g,k,1)$. Number positions
+and keys from zero. Start with the identity and set
+\[
+                    A_0=g,\qquad A_k=0,\qquad A_g=k.
+\]
+The $g$-pass exchanges positions $0,g$ and the $k$-pass exchanges
+$0,k$. This sorts the array with $X=2$. The displacement magnitudes
+are $g,k,k-2$, with minimum same-sign lengths $1,1,k-2$.
+Hence $N=k$ and $N/(2X)$ is unbounded. Key $k$ moves from $g$ to $0$ and then to $k$, covering its net
+displacement $g-k$ in two steps.
+
+For a separate example transpose positions $0,2k$ in the identity.
+A displacement of $2k$ has unique shortest same-sign representation
+$k+k$. Indeed $g=2k-2$ would leave a remainder of two, which is not
+an available gap. The multiplicity $2$ therefore exceeds $g/k$.
+These failures concern
+the proof. Theorem~\ref{th:failure} separately addresses the probability
+and expectation in the assertion itself.

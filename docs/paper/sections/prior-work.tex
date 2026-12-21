@@ -1,0 +1,121 @@
+\section{Prior work and scope of the results}\label{sec:history}
+\subsection{Why the cost convention matters}
+Shell introduced the algorithm in 1959 \cite{Shell}. The gap table
+controls both which pairs of positions can interact and how many
+chains have more than one position. Pratt \cite{Pratt} used increments
+of the form $2^a3^b$ to obtain a worst-case $O(n\log^2 n)$ bound.
+We use two ingredients of that argument. An established gap order
+survives later passes, and the orders for $2h$ and $3h$ leave at most
+neighboring inversions in an $h$-chain. These observations bound the cost
+of finishing the sort after an unrelated initial block.
+
+Poonen \cite[Section~2 and Theorem~3]{Poonen} explicitly distinguishes gaps
+below $n/2$ in worst-case analysis. Every such pass needs linearly
+many key comparisons. Worst-case bounds for Shellsort and for sorting
+networks, including those of Plaxton and Suel \cite{PS}, have different
+quantifiers from a lower bound on a uniform-input expectation. The
+examples in Section~\ref{sec:counter} illustrate a further distinction
+within the average-case problem. An insertion can stop on its first
+comparison. Such comparisons may account for nearly the entire cost of
+a long block of passes.
+
+\subsection{Encoding the input}
+Jiang, Li and Vit\'anyi \cite[Theorem~2]{JLV} encode a permutation by
+the numbers of shifts in its insertions. The resulting lower scale is
+$pn^{1+1/p}$. Their theorem concerns inversions for $p=o(\log n)$
+and comparisons when $p=\Omega(\log n)$ and $p\le n/2$. Their comparison accounting
+\cite[p.~907]{JLV} assigns one unit in addition to the shifts for
+every key on every pass. Under that accounting $np+X\ge np$ is
+automatic. For actual comparisons of two keys, \eqref{eq:cost} gives
+a minimum contribution $n-h_i$ on pass $i$. The distinction affects
+the large-pass conclusion in \cite[pp.~909--910]{JLV} and the discussion
+in \cite[pp.~222--223]{Survey}. Their small-pass encoding remains
+useful. We use its reversibility on a suffix in
+Section~\ref{sec:comparison}.
+
+Vit\'anyi \cite{V} sought a lower bound sensitive to the entire table.
+A comparison with the earlier bound follows immediately from
+$\prod_i(h_{i-1}/h_i)=n$ and the arithmetic-geometric mean
+inequality. The proof in \cite{V} instead encodes the initial
+displacement of each key by a shortest sum of gaps of one sign.
+The displacements determine the permutation, but the length of that
+description must still be related to the exchanges. We exhibit the
+obstruction to this step and a separate obstruction to the bound on
+individual coefficients. The table constructions disprove the theorem independently of these
+proof defects. Section~1.3 of \cite{Wei} describes it as a refinement
+for prescribed gaps. This historical reference is separate from the
+pointwise comparison upper bound in that paper.
+
+A research draft by Long \cite[Q4]{LongMean} gives a stronger general
+comparison bound for tables with \emph{at most} $p$ passes. It uses
+entropy after the first pass and gives the exponent $1+1/(p-1/2)$ for
+fixed $p\ge2$. For fixed $p\ge3$, our lower exponent $1+1/(p-1)$
+is larger. It also bounds comparisons with a budget of at most $p$ passes
+by considering each possible length, using the two-pass estimate in Section~\ref{sec:residue}
+and the elementary one-pass mean $n(n-1)/4$ for exchanges.
+The exponent comparison alone gives no strict order improvement in
+the logarithmic regime.
+
+\subsection{Two, three and four passes}
+Knuth \cite[Section~5.2.1, Theorem~H and its corollary]{Knuth} presents
+Hunt's analysis of divisible increments. For two passes the familiar
+optimum is of order $n^{5/3}$ at a first gap of order $n^{1/3}$.
+Our running-gcd estimate recovers this order. The extension in
+\eqref{eq:chainIntro} allows gaps that destroy divisibility.
+
+Yao \cite{Yao} studied the inversions remaining after two sorts.
+Janson and Knuth \cite{JK} refined the analysis by following the
+residues in which keys land after the first pass. They obtained, in
+particular, an $O(n^{23/15})$ three-pass mean for suitable coprime
+gaps. Recent manuscripts by Long \cite{Long3} and Yu \cite{Yu3}
+address the optimum at scale $n^{3/2}$ and its leading coefficient.
+Yu also obtains the characterization of order-optimal triples by the
+two gap sizes and bounded gcd. The estimates in \cite[Chs.~2--3]{Yu3}
+include the one-pass displacement scale used here and a lower bound
+on final shifts for coprime gaps. In our notation the latter has order
+\[
+            n\sqrt{ab\min\{b,\sqrt{n/a}\}} .
+\]
+In particular it already gives the third term of \eqref{eq:three}
+when $b\ge\sqrt{n/a}$ and the gaps are coprime. Theorem~\ref{th:three}
+packages the total cost at all gap sizes and all divisors into a single
+two-sided estimate. Its proof uses the general pass bound for the lower
+estimate and a variance calculation for the upper estimate. It does
+not estimate the optimal leading coefficient.
+
+For four passes, Yu's project \cite{Yu4} reports a lower bound on the
+optimized mean of order $n^{29/21}/(\log n)^{2/21}$ and an upper bound
+of order $n^{25/18}$. Its lower bound exceeds the $n^{4/3}$ obtained
+by substituting $p=4$ into Theorem~\ref{th:pass}. We cite the project
+manuscripts for comparison. None of our proofs depends on their
+reported results.
+
+\subsection{Recent upper bounds and threshold methods}
+Du and Wan \cite{DW} and Wei \cite{Wei} give input-independent
+distributions on decreasing tables with expected $O(n\log n)$ key
+comparisons for each fixed input. Averaging gives a deterministic
+table with that mean under a uniform input. The pointwise guarantee
+is useful here because a prescribed initial block changes the input
+distribution. A bound proved solely for a fresh uniform input would
+not by itself justify appending the same table after such a block.
+
+Pang \cite[Theorem~1.1]{Pang} gives the pass-dependent comparison
+upper bound
+\[
+      O\!\left(np\left(n^3\ceil{\log_2(2n)}\right)^{1/(p+3/2)}\right)
+\]
+for the minimum with at most $p$ passes. We use the binary threshold
+description in \cite[Lemmas~5.3--5.4]{Pang}. Those lemmas establish
+monotonicity of the marginal probabilities, nonnegative covariances,
+and upper estimates for uncertainty and displacement. We include the
+arguments needed here. Our lower recurrence compares dependent chain
+counts to independent sums with the same means. A second lower estimate
+comes from the input positions on which each chain count depends.
+
+Yu \cite{YuPeriod} studies optimization over eventually periodic sets
+of allowed gaps and the role of their common divisor. Long
+\cite{LongEx} studies sharp coefficients with exceptional gaps in this
+setting. Our restriction in Section~\ref{sec:reach} concerns the actual
+ordered prefix of a given table. The allowed gaps need not belong to
+a fixed periodic set, and the exceptional gaps in
+\eqref{eq:chainIntro} may grow proportionally to $n$.

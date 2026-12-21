@@ -1,0 +1,74 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=5.95in,textheight=8.95in,centering]{geometry}
+\usepackage{amssymb,booktabs,microtype,xcolor}
+\microtypesetup{expansion=false}
+\definecolor{navy}{RGB}{19,61,90}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ pdfauthor={},pdftitle={A counterexample and new exchange bounds for average-case Shellsort}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Tr}{\tau}
+\newcommand{\mc}{C_{\rm ex}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexag}[1]{\href{https://hexagonmath.org/pdf/#1}{Hexagon #1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\git}[2]{\href{https://github.com/#1}{#2}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{15pt}
+\linespread{1.055}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Average-case Shellsort and exchange bounds]{A counterexample and new exchange bounds\\ for average-case Shellsort}
+\date{December 19, 2026}
+\subjclass[2020]{Primary 68P10, 68Q25. Secondary 60C05, 05A05}
+\keywords{Shellsort, average-case analysis, insertion sort, gap sequences, random permutations}
+\begin{document}
+\begin{abstract}
+For a decreasing Shellsort gap table $n=h_0>h_1>\cdots>h_p=1$,
+Vit\'anyi (2018, Theorem~1) asserted that the mean number of exchanges
+on a uniform permutation is $\Omega(n\sum_i h_{i-1}/h_i)$.
+We disprove this assertion. Even with every gap at most $n/2$, explicit
+tables with $p\sim\sqrt n$ have mean $O(n\log^2 n)$, while the proposed
+lower bound is of order $n^{3/2}$. We identify two failures in the
+displacement argument and prove a replacement bound
+$\Omega_K(np\,n^{1/(p-1)})$ for every $3\le p\le K\log n$.
+The proof limits how much a pass can reduce the sum of the marginal
+variances of binary threshold indicators. We also determine the mean up to constant factors
+for every three-pass table and for a class extending divisible gaps.
+Finally, we distinguish exchanges from comparisons by analyzing the
+minimum mean number of key comparisons at a prescribed pass count.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/prior-work}
+\input{sections/counterexamples}
+\input{sections/displacement}
+\input{sections/uncertainty}
+\input{sections/pass-count}
+\input{sections/three-passes}
+\input{sections/reachability}
+\input{sections/comparisons}
+\input{sections/questions}
+
+\appendix
+\input{appendices/checks}
+\input{references}
+\end{document}

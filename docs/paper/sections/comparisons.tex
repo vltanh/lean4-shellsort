@@ -1,0 +1,149 @@
+\section{Comparisons with a prescribed number of passes}\label{sec:comparison}
+We return to $C$, the number of actual key comparisons. In this section
+entropy is measured in bits. Write $\Tr(p)=p(p+1)/2$.
+
+\begin{theorem}\label{th:comparison}
+There is an absolute $K_0$ such that
+\begin{align}
+  \mc(n,p)&=\Tr(p)+\Theta(n\log n)
+                     &&(K_0\log n\le p\le n/2),              \label{eq:Cexact}\\
+  \mc(n,p)&=\Theta(p^2+n\log n)
+                     &&(K_0\log n\le p<n).                  \label{eq:Call}
+\end{align}
+\end{theorem}
+
+\begin{proof}[Proof of the upper bounds]
+We use the distribution on ordinary gap tables in
+\cite[Theorem~1.1 and Section~1.1]{DW}. It has expected $O(n\log n)$ cost
+in comparisons for each fixed input. Two features of the construction
+matter here. The number $q=q(n)$ of gaps is deterministic and
+$O(\log n)$, and the largest gap is at most $7n/16+O(\sqrt n)$.
+Indeed there are eleven gaps per dyadic scale $s\le n/4$ down to
+$64$, then gap one. The largest at scale $s$ is
+$7s/4+\ceil{\sqrt{7s/4}}$.
+
+Take $K_0$ large enough for $p\ge q$, and first let $p\le n/2$.
+Prepend $r=p-q$ gaps $n-1,\ldots,n-r$. The prefix and suffix are
+strictly separated for large $n$. The prefix costs exactly $\Tr(r)$
+comparisons. For each input its output is fixed before the suffix
+is sampled, so the pointwise bound applies. Averaging first over the
+suffix and then over the uniform input gives some fixed suffix with
+mean total cost at most $\Tr(p)+O(n\log n)$.
+
+For $p>n/2$ every table costs $O(n^2)$. Exchanging an inverted pair
+at any distance decreases the ordinary inversion count by at least one,
+as is seen by considering the intermediate keys. Thus $X\le\binom n2$
+and \eqref{eq:cost} suffices.
+\end{proof}
+
+\subsection{What remains after arbitrarily many large gaps}
+We prove that every prefix confined to gaps above a fixed fraction
+of the length leaves order $n\log n$ bits of uncertainty in the
+permutation. This is a Shannon entropy statement. It does not concern
+the sum of marginal variances used in Section~\ref{sec:unc}.
+
+\begin{lemma}\label{entropy}
+Fix $0<\alpha<1$ and put $b=\ceil{\alpha n}$. After all gaps $h\ge b$,
+let $Y$ be the permutation of ranks. Its Shannon entropy in bits satisfies
+$\HH(Y)=\Omega_\alpha(n\log_2 n)$.
+\end{lemma}
+\begin{proof}
+Generate the keys independently and uniformly on $(0,1)$, and call a key
+small if it is below $t=b/(2n)$. For the prefix only, represent each chain sort by
+a fixed network of compare-exchanges between chain neighbors, with
+the smaller key sent left. We use only its output. Applying the threshold commutes
+with every comparator.
+
+Positions $1,\ldots,b$ can only be left endpoints. Mark such a position
+if it ever meets a small right operand. Once marked it holds a small
+key thereafter. Thus the number marked is at most the total number of
+small keys. For each position its mark is independent of its own initial
+threshold bit. Indeed, flip that bit alone. Before the first small right
+operand, comparisons there leave both bits unchanged, so all other bits
+in the two runs agree and the first encounter occurs at the same time.
+
+Let $U$ count initially small, unmarked positions among the first $b$.
+By independence and the bound on marks,
+\[
+                   \E U\ \ge\ t(b-nt)=b^2/(4n).
+\]
+These keys never move, since every key they face is large. Conditional
+on the small-key pattern, the set of these positions is fixed. Permuting
+their keys leaves everything else unchanged. Even given the remaining
+keys and the unordered set at these positions, their $U!$ relative
+orders are equiprobable and give distinct outputs. Consequently
+$\HH(Y)\ge\E\log_2(U!)=\Omega_\alpha(n\log_2 n)$, by convexity of the
+piecewise linear interpolation of $\log_2(k!)$ and Stirling's estimate.
+\end{proof}
+
+\begin{proof}[Lower bound for Theorem~\ref{th:comparison}]
+The cost $C_i$ at pass $i$ is at least $n-h_i\ge i$, which already gives
+$C\ge\Tr(p)$. Take $\alpha=1/4$. The suffix comparison outcomes determine $Y$ because they specify a permutation of positions taking $Y$ to
+sorted order. Thus its decision tree has expected depth at
+least $\HH(Y)$ by the binary prefix-code bound. Each suffix pass costs at least $3n/4$, and $i\le n/2$
+when $p\le n/2$. Thus $C_i-i\ge C_i/3$ throughout the suffix. Summing
+and using Lemma~\ref{entropy} proves the additive lower bound.
+For $p>n/2$ the term $\Tr(p)$ alone gives the asserted order.
+\end{proof}
+
+For $p=o(n)$ the additive term is at least $(1-o(1))n\log_2 n$.
+Indeed, put $s=\ceil{\sqrt{np}}$. Gaps above $n-s$ leave the middle
+$n-2s$ positions untouched. Their relative order alone needs
+$\log_2((n-2s)!)$ bits. All subsequent passes have
+$C_i-i\ge(1-p/s)C_i$, giving the assertion.
+
+\begin{theorem}\label{necessary}
+Fix $0<\alpha<1$. Any family of tables with $\E C=O(n\log_2 n)$
+has $\Theta_\alpha(\log_2 n)$ gaps below $\alpha n$ and incurs
+$\Theta_\alpha(n\log_2 n)$ expected exchanges on those gaps alone.
+Constants may also depend on the cost bound.
+\end{theorem}
+\begin{proof}
+Let $q$ count these gaps and $M$ be their expected number of shifts.
+Every such pass costs at least $(1-\alpha)n$, hence $q=O_\alpha(\log_2 n)$.
+Use the insertion records of \cite{JLV} on this suffix. At every insertion,
+record the number of positions crossed, padding chain heads with zero.
+The $nq$ records determine $Y$ by reversing each insertion in reverse
+order from the sorted array. Their expected sum is $M$.
+
+A nonnegative integer with mean $u$ has entropy at most
+$f(u)=(1+u)\log_2(1+u)-u\log_2 u$, with $f(0)=0$. This follows by
+nonnegativity of relative entropy against the geometric law with
+that mean. Subadditivity of entropy and concavity of $f$ give
+\begin{equation}\label{rec}
+ c_\alpha n\log_2 n\le\HH(Y)\le nq f\big(M/(nq)\big).
+\end{equation}
+As $M\le K'n\log_2 n$, writing $x=q/\log_2 n$ yields
+$c_\alpha\le x f(K'/x)$. The right side tends to zero as $x\downarrow0$,
+so $q=\Omega_\alpha(\log_2 n)$. Since $q=O_\alpha(\log_2 n)$, \eqref{rec}
+also bounds $f(M/(nq))$ away from zero, proving the shift bound.
+\end{proof}
+
+Thus the largest possible total pass count at optimal mean cost is
+$\Theta(\sqrt{n\log_2 n})$, by Theorem~\ref{th:comparison}. For example, even at this
+pass count only $O(\log_2 n)$ gaps can be below $0.99n$. More generally,
+if $p/\log_2 n\to\infty$ and the mean is optimal, all but a vanishing
+fraction of gaps exceed $(1-\delta)n$ for every fixed $0<\delta<1$.
+
+\subsection{A sharper exchange counterexample using the pointwise bound}
+The same distribution yields a useful strengthening of
+Theorem~\ref{th:failure} when an existence result suffices.
+\begin{corollary}\label{cor:sharper}
+For even $n$ and every integer $p=p(n)$ satisfying
+$\log n=o(p)$ and $p=o(n)$, there is a fixed table of exactly $p$
+gaps at most $n/2$ with
+\[
+                   \E X=O(n\log n+p^2)=o(np).
+\]
+For $p\sim\sqrt n$ the construction has $\E X=\Theta(n\log n)$
+and $\E C=\Theta(n^{3/2})$.
+\end{corollary}
+\begin{proof}
+Prefix the fixed-length random suffix by $p-q$ gaps beginning at $n/2$
+and decreasing by one at each step. The largest suffix gap is separated
+from the last prefix gap for large $n$. Apply Proposition~\ref{prop:block}
+and average as in Theorem~\ref{th:comparison}. For $p\sim\sqrt n$,
+the prefix alone has expected exchanges $(n/16)\log n+O(n)$ and costs
+$\Theta(n^{3/2})$ comparisons because every prefix chain has at most
+three positions.
+\end{proof}

@@ -1,0 +1,143 @@
+\section{Uncertainty after a pass}\label{sec:unc}
+Generate the input by $n$ independent uniform keys in $[0,1]$.
+Their ranks have the required distribution. For a fixed $t\in[0,1]$,
+give keys at most $t$ the bit one and all others the bit zero. Sorting
+commutes with this operation, with ones moving to the left. For the
+output of any fixed prefix write $Y_j$ for its bits and set
+\[
+             f_j=\E Y_j,\qquad v_j=f_j(1-f_j),\qquad
+             U=\sum_{j=1}^n v_j.
+\]
+Thus $2U$ is the expected Hamming distance between independent copies
+of the binary output. We will use subscripts $U_i(t)$ to specify the
+prefix length and threshold.
+
+\subsection{Properties of the marginal probabilities}
+We recall the argument behind \cite[Lemma~5.3]{Pang}.
+The bits are associated \cite{EPW}, meaning increasing functions of them have
+nonnegative covariance. Indeed, they are increasing functions of
+independent bits, for which the assertion follows by conditioning
+inductively on one coordinate. Also $f_i$ decreases weakly with position.
+For the right rotation $R$ of an input word $x$, we have
+$(Rx,0)\le(1,x)$ coordinatewise. Apply the same prefix on $n+1$ slots.
+The last zero and first one stay pinned, and deleting the pinned slot
+commutes with each sort. Taking expectations and using rotation
+invariance gives $f_{i+1}\le f_i$.
+
+In particular, association holds for all increasing functions of
+disjoint groups of output bits, even if the same input positions
+influence more than one group. This will be important when the gaps
+are coprime.
+
+\begin{lemma}[Lower recurrence]\label{lem:unc}
+For a further pass of gap $h$, let $U^+$ be the uncertainty after the
+pass. Then
+\begin{equation}\label{eq:rec}
+                        U^+\ge \frac{U}{\sqrt{1+6U/h}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a chain $C$ let $N=\sum_{i\in C}Y_i$ and let $N'$ be an independent
+copy. After sorting, two copies differ in exactly $|N-N'|$ slots,
+so this chain contributes $\frac12\E|N-N'|$ to $U^+$.
+Replacing the bits of $N$ by independent bits of the same means
+can only decrease expectations of convex functions of $N$. This is a
+special case of the convex order comparison in
+\cite[Corollary~14]{BV}. For a direct proof, the difference
+$\phi(T+1)-\phi(T)$ for convex $\phi$ is
+nondecreasing in $T$. Writing $N=T+Y_i$, association gives
+\[
+ \E\phi(N)=\E\phi(T)+\E[Y_i(\phi(T+1)-\phi(T))]
+ \ge (1-f_i)\E\phi(T)+f_i\E\phi(T+1).
+\]
+Induct on the remaining bits. Apply the result to each copy separately
+with absolute difference as the convex function.
+
+For the independent replacement, the difference $D$ is a sum of
+independent symmetric variables in $\{-1,0,1\}$. Put
+$V_C=\sum_{i\in C}v_i$ and $B_C=V_C^2-\sum_{i\in C}v_i^2$.
+Then $\E D^2=2V_C$ and $\E D^4=2V_C+12B_C$.
+H\"older gives $\frac12\E|D|\ge V_C/\sqrt{1+6B_C/V_C}$.
+Indeed, $\E|D|\ge(\E D^2)^{3/2}/(\E D^4)^{1/2}$, by interpolating
+the first and fourth absolute moments. Omit terms with $V_C=0$.
+For $U>0$, Jensen's inequality for $x\mapsto(1+6x)^{-1/2}$ with
+weights $V_C/U$ yields
+\[
+ U^+\ge\sum_C\frac{V_C}{\sqrt{1+6B_C/V_C}}
+     \ge\frac{U}{\sqrt{1+6\sum_C B_C/U}}.
+\]
+
+Finally, the sequence $(v_i)$ is unimodal because the $f_i$ are
+nonincreasing and $z(1-z)$ has just one maximum. Thus $A(k)=\sum_i v_i v_{i+k}$, with zero
+extension, is nonincreasing for $k\ge0$. To see this, write both factors
+as integrals of indicators of their superlevel sets. Each pair of these
+sets consists of nested intervals. Their overlap cannot increase as one
+is translated from zero in a fixed direction. Consequently,
+\[
+ \sum_C B_C=2\sum_{j\ge1}A(jh)
+   \le\frac2h\sum_{k\ge1}A(k)\le\frac{U^2}{h}.
+\]
+The middle inequality groups the sum into blocks of $h$ consecutive
+lags, and the last follows on expanding $U^2$.
+This proves \eqref{eq:rec}, including the trivial case $U=0$.
+\end{proof}
+
+\subsection{From threshold errors to rank displacement}
+Let $H_i(t)$ be the Hamming distance from the actual output bits to their
+sorted word after $i$ passes, and put $v=nt(1-t)$. We give the lower
+estimate together with the upper estimate of \cite[Lemma~5.4]{Pang}.
+
+Let $K_t$ count the low keys. The expected Hamming distance
+between independent outputs is $2U_i(t)$. Comparing the two outputs through their two sorted words gives
+\[
+ 2U_i(t)\le 2\E H_i(t)+\E|K_t-K_t'|\le 2\E H_i(t)+\sqrt{2v},
+\]
+since $K_t$ and its independent copy $K_t'$ have variance $v$.
+For an upper bound, round the marginal probabilities at $1/2$.
+The rounded vector is sorted and its expected distance to the output
+is $\sum_j\min(f_j,1-f_j)\le2U_i(t)$. Its distance to the true sorted
+word equals the absolute count difference, which is bounded by its
+distance to the output. Hence $\E H_i(t)\le4U_i(t)$.
+
+Conditional on the input ranks, each of the $n+1$ spacings between
+the uniform order statistics, including the endpoints, has expected
+length $1/(n+1)$. Summing binary errors over all rank cuts gives
+$F_i$, since each key is counted once per cut between its position
+and its rank. This gives the identity
+$\E F_i=(n+1)\int_0^1\E H_i(t)\,dt$ and hence
+\begin{equation}\label{eq:int}
+ (n+1)\int_0^1\pos{U_i(t)-\sqrt{v/2}}\,dt
+ \ \le\ \E F_i\ \le\ 4(n+1)\int_0^1 U_i(t)\,dt .
+\end{equation}
+
+Here $[z]_+=\max\{z,0\}$. The subtraction allows for fluctuations in
+the number of low keys. It can exhaust the bound even when $U_i(t)>0$.
+For example, after the final sort the total count is still random, but
+the displacement is zero.
+
+\subsection{An estimate for any given table}
+The scalar function $x\mapsto x/\sqrt{1+6x/h}$ is increasing for
+$x\ge0$. Put
+\begin{equation}\label{eq:L}
+   L_0(t)=nt(1-t),\qquad
+   L_i(t)=\frac{L_{i-1}(t)}{\sqrt{1+6L_{i-1}(t)/h_i}} .
+\end{equation}
+Lemma~\ref{lem:unc} gives $U_i(t)\ge L_i(t)$ for all $i$. Combining
+\eqref{eq:int} with \eqref{eq:charge} proves the table-dependent bound
+\begin{equation}\label{eq:integralcharge}
+ \E X\ge\frac{n+1}{2}\sum_{i=1}^p w_i\int_0^1
+            \pos{L_{i-1}(t)-\sqrt{nt(1-t)/2}}\,dt .
+\end{equation}
+There is also a version requiring just one traversal of the table.
+Define $s_0=n/8$ and
+\begin{equation}\label{eq:s}
+                  s_i=s_{i-1}/\sqrt{1+6s_{i-1}/h_i}.
+\end{equation}
+On $1/4\le t\le3/4$, we have $U_i(t)\ge L_i(t)\ge s_i$ and
+$\sqrt{v/2}\le\sqrt{n/8}$. If $s_i\ge\sqrt n$, the integrand in
+the lower bound of \eqref{eq:int} is at least $s_i/2$ throughout
+this interval. It follows that
+\begin{equation}\label{eq:sbound}
+ \E F_i\ge ns_i/4\quad(s_i\ge\sqrt n),\qquad
+ \E X\ge\frac n8\sum_{i:\,s_{i-1}\ge\sqrt n} w_i s_{i-1}.
+\end{equation}

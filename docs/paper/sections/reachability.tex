@@ -1,0 +1,143 @@
+\section{The input positions that can affect a chain}\label{sec:reach}
+Consider a prefix ending at gap $h$. Write $F,U(t),H(t)$ for its
+displacement, threshold uncertainty and threshold error. For each final $h$-chain $r$,
+start with all its slots and work backwards through the preceding gaps.
+At each gap replace the current set by the union of the chains that
+meet it. Call the resulting input set $I_r$, and write $m_r=|I_r|$.
+At threshold $t$, the low count $N_r$ in chain $r$ depends only on the
+independent input bits indexed by $I_r$. These sets may overlap.
+
+\begin{lemma}\label{lem:local}For $v=nt(1-t)$, uncertainty after this prefix satisfies
+\begin{equation}\label{eq:local}
+ \frac{(2v)^{3/2}}{2\sqrt{3\sum_r m_r^2}}
+      \ \le\ U(t)\ \le\ \sqrt{hv/2}.
+\end{equation}
+Consequently $\E F=O(n\sqrt{nh})$ for every prefix. If $m_r\le Ln/h$
+for all $r$ and $h\ge128L^2$, then $\E F=\Theta_L(n\sqrt{nh})$.
+\end{lemma}
+\begin{proof}
+Take a second independent copy and let $T_r=N_r-N_r'$ and
+$Z_r=\sum_{i\in I_r}(x_i-x_i')$, where $x_i$ are the original bits.
+With $K=\sum_i x_i$, independence outside $I_r$ gives
+\[
+ \sum_r\E T_r Z_r=\sum_r\E T_r(K-K')=\E(K-K')^2=2v.
+\]
+The $N_r$ are associated, so $\sum_r\E T_r^2=2\sum_r\operatorname{Var}N_r
+\le 2\operatorname{Var}K=2v$. Also $\E Z_r^4\le3m_r^2$ by expanding
+the fourth power of a sum of independent centered variables bounded
+by one. Use Cauchy--Schwarz twice, first with $|T_r|^{1/2}$, to get
+\begin{align*}
+  2v&\le \bigg(\sum_r\E|T_r|\bigg)^{1/2}
+        \bigg(\sum_r\E |T_r|Z_r^2\bigg)^{1/2}\\
+    &\le (2U(t))^{1/2}(2v)^{1/4}
+        \bigg(3\sum_r m_r^2\bigg)^{1/4}.
+\end{align*}
+This proves the lower bound. For the upper bound use
+$2U(t)=\sum_r\E|T_r|\le\sqrt{h\sum_r\E T_r^2}$.
+The upper displacement estimate follows by \eqref{eq:int}. Under the size
+condition, for $1/4\le t\le3/4$ we obtain
+$U(t)\ge\sqrt{nh}/(16L)\ge 2\sqrt{v/2}$.
+Use $\E H(t)\ge U(t)-\sqrt{v/2}$ and integrate as in Section~\ref{sec:unc}.
+\end{proof}
+
+At each prefix we can take the maximum
+of the lower bound in \eqref{eq:local} and the preceding recurrence, then use that
+maximum as input to the next step of \eqref{eq:rec}. The estimates exploit different
+information. The recurrence uses the sizes of the gaps. The sets $I_r$
+also detect arithmetic restrictions that survive a coprime gap.
+\subsection{Sharp cost with limited input sets}
+Use $h_0=n$. We obtain a two-sided bound for tables with arbitrarily
+many passes, allowing the running gcd to become one near the start.
+
+\begin{theorem}\label{th:reach}
+Suppose for some fixed $L\ge2$ that in each nonfinal
+prefix ending at $h_j$, every chain has at most $Ln/h_j$ reachable
+inputs, as defined above. Then
+\begin{equation}\label{eq:supportbound}
+ \E X=\Theta_L\!\left(n^{3/2}
+           \sum_{i=1}^p\frac{\sqrt{h_{i-1}}}{h_i}\right).
+\end{equation}
+The upper bound is universal. The lower bound implies the 2018
+ratio estimate in this class, since $\sqrt{nh_{i-1}}\ge h_{i-1}$.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:upperpass} gives $X_i\le 2F_{i-1}/h_i$.
+Apply Lemma~\ref{lem:local} and $\E F_0=\Theta(n^2)$ for the upper bound.
+
+We first show that each interval $[x,2x)$ contains $O(L)$ gaps.
+Take the smallest nonfinal gap $h$ in that interval. Every larger
+gap $b$ there has $h<b<2h$. The input set for the $h$-chain
+starting at 1 contains every slot $1+kh+b\le n$ for integers $k\ge0$.
+Indeed one can stay at the same slot except at the $b$-pass. There
+are at least $n/(3h)$ such slots per $b$, since the count is at least
+one and at least $n/h-2$. These sets are disjoint modulo $h$ for
+distinct $b$. Thus there are at most $3L$ such larger gaps.
+Allowing for the final gap does not affect the estimate.
+
+Grouping gaps in $[2^s h_j,2^{s+1}h_j)$ for $s\ge0$ yields
+$\sum_{i\le j}1/h_i=O(L/h_j)$. Put $a_i=\sqrt{h_{i-1}}$.
+Since $a_i$ decreases and $\sum_{i\le j} w_i=1/h_j$, partial
+summation gives, for every $k$,
+\[
+       \sum_{i\le k}a_i/h_i=O\!\left(L\sum_{i\le k}w_i a_i\right).
+\]
+Take $H_*=128L^2$ and $n\ge H_*$. Let $k$ be the last index with
+$h_{k-1}\ge H_*$. Lemma~\ref{lem:local} and \eqref{eq:charge} give the desired lower bound through
+$k$. If $k<p$, then $h_k<H_*$, so $a_k/h_k\ge1/\sqrt{H_*}$ and all
+remaining terms sum to $O_L(1)$. This proves \eqref{eq:supportbound}.
+\end{proof}
+
+\subsection{Allowing exceptions to divisibility}
+Start with any divisibility chain
+and insert a bounded number of arbitrary gaps of size at least $cn$
+for fixed $c>0$, preserving decreasing order. For a chain gap $h$,
+earlier multiples of $h$ preserve residues modulo $h$. Each inserted
+gap $b$ adds shifts $jb$ with $|j|\le n/b$, so multiplies the number
+of possible residues by at most $1+2/c$. Each residue contains at most $2n/h$ positions. For an inserted gap, all
+earlier gaps are at least $cn$ and there are only boundedly many.
+More directly, each earlier pass expands a set by at most $\lceil1/c\rceil$
+in this case. These tables therefore satisfy the hypothesis of Theorem~\ref{th:reach}.
+
+\begin{example}\label{ex:large}
+For $n=2^{3r}$ use the gaps
+\[
+       2^{3r-1},\quad 2^{3r-2}+1,\quad
+       2^{3r-3},\ 2^{3r-4},\ \ldots,\ 2^{2r},\quad 1
+       \qquad(r\ge5).
+\]
+The running gcd is one after the second gap. In Theorem~\ref{th:gcd},
+$\G\asymp\B\asymp n$. The table is a divisibility chain with one
+inserted gap of size at least $n/4$. Theorem~\ref{th:reach} gives
+\[
+                  \E X=\Theta(n^{11/6}),
+\]
+since the last term contributes $n^{3/2}n^{1/3}$, and the earlier terms
+sum to $O(n^{7/6})$ by geometric summation. In comparison,
+$\V(H)=\Theta(n^{5/3})$. Even $X$ itself has order $n^{11/6}$ except
+with probability $\exp(-\Omega(n^{2/3}))$. Indeed, Lemma~\ref{lem:local} and the
+transposition estimate in Proposition~\ref{prop:prob} put each $F_j$, $0\le j<p$, within
+constant factors of $n\sqrt{nh_j}$ except with probability
+$2e^{-\Omega(h_j)}$. Take a union bound and use $F_{p-1}/2\le X\le
+2\sum_i F_{i-1}/h_i$.
+\end{example}
+\subsection{A sufficient condition using only gap sizes}
+The following condition requires no information about which positions
+interact. It permits arbitrary gcds.
+\begin{proposition}\label{prop:separated}
+Suppose $h_{i-1}/h_i\ge1+\delta$
+for all $i$, and $h_{p-1}\ge c\sqrt n$ for constants $\delta,c>0$. Then
+$\E X=\Omega_{c,\delta}(\V(H))$.
+\end{proposition}
+\begin{proof}
+The inequality $\sqrt{1+6x}\le1+3x$ bounds reciprocal growth.
+For $1\le j<p$, $\sum_{i\le j}1/h_i\le(1+\delta)/(\delta h_j)$.
+Use $L_j(t)^{-1}\le v^{-1}+3\sum_{i\le j}1/h_i$ on
+$t\in[\varepsilon,2\varepsilon]$ with $\varepsilon>0$ sufficiently small
+depending on $c,\delta$. In fact, for
+$A_\delta=1+3(1+\delta)/\delta$, we have $L_j(t)\ge\min(v,h_j)/A_\delta$.
+Choose $0<\varepsilon<1/4$ with $\sqrt{\varepsilon}\le c/(2A_\delta)$.
+For large $n$ the minimum is at least $c\sqrt n$ and at least
+$\varepsilon h_j/2$. Hence $\sqrt{v/2}\le\sqrt{\varepsilon n}\le L_j(t)/2$.
+Equation \eqref{eq:int} gives $\E F_j=\Omega_{c,\delta}(nh_j)$, also true at $j=0$.
+Since $w_i\ge\delta/((1+\delta)h_i)$, \eqref{eq:charge} recovers $\E X=\Omega_{c,\delta}(\V(H))$.
+\end{proof}

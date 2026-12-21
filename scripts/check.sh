@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-out=$(mktemp -d)
-trap 'rm -rf "$out"' EXIT
+mkdir -p ../.lake/checks
+out=$(mktemp -d ../.lake/checks/finite.XXXXXXXX)
+export TMPDIR="$(cd "$out" && pwd)"
 for name in binary_audit displacement_audit gcd_bounds uncertainty
 do
     echo "Checking $name"

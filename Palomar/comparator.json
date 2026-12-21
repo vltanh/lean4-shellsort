@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "definition_names": [],
+  "enable_nanoda": true,
+  "theorem_names": [
+    "ShellsortChallenge.cut",
+    "ShellsortChallenge.preserve",
+    "ShellsortChallenge.pairs_card",
+    "ShellsortChallenge.counterexample",
+    "ShellsortChallenge.mean_separation",
+    "ShellsortChallenge.adjacent",
+    "ShellsortChallenge.half_separation",
+    "ShellsortChallenge.half_tail",
+    "ShellsortChallenge.lower_recurrence",
+    "ShellsortChallenge.lower_bound",
+    "ShellsortChallenge.lower_log",
+    "ShellsortChallenge.exchange_trace",
+    "ShellsortChallenge.distances",
+    "ShellsortChallenge.cycle_lengths",
+    "ShellsortChallenge.claim_i_fails",
+    "ShellsortChallenge.unique_shortest"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

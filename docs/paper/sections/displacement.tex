@@ -1,0 +1,150 @@
+\section{Charging the displacement of each prefix}\label{sec:residue}
+For a rank array $y$ write
+\[
+               F(y)=\sum_{j=1}^n |y_j-j| .
+\]
+This is Spearman's footrule from the identity. Write $S_g$ for sorting
+the $g$-chains, $y^{(0)}=\pi$ for the input, $y^{(i)}=S_{h_i}y^{(i-1)}$
+and $F_i=F(y^{(i)})$. Define
+\begin{equation}\label{eq:weights}
+        w_1=1/h_1,\qquad
+        w_i=1/h_i-1/h_{i-1}\quad(2\le i\le p).
+\end{equation}
+The first weight has no subtraction. This ensures
+$\sum_{i\le j}w_i=1/h_j$.
+
+\begin{lemma}[Displacement inequalities]\label{lem:weights}
+On every input,
+\begin{align}
+  F_{i-1}&\le 2\sum_{j=i}^p h_j X_j,\qquad
+  \sum_{i=1}^p w_i F_{i-1}\le 2X,                         \label{eq:charge}\\
+  X_i&\le (F_{i-1}+F_i)/h_i\le 2F_{i-1}/h_i.             \label{eq:upperpass}
+\end{align}
+\end{lemma}
+\begin{proof}
+One exchange at gap $h_j$ moves two keys by $h_j$ each. Since
+$F_p=0$, the triangle inequality gives the first estimate. Multiply
+it by $w_i$ and sum. The coefficient of $X_j$ is
+$2h_j\sum_{i\le j}w_i=2$.
+
+Within one chain, relabel each key by its rank in that chain. The
+Diaconis--Graham inequality \cite[Theorem~2]{DG} bounds its inversion
+count by the sum of absolute displacements from chain-sorted order,
+in chain units. In array units each key's displacement is at most the
+sum of its distances from its final rank before and after the pass.
+Summing and dividing by $h_i$ gives the first part of
+\eqref{eq:upperpass}. Ordered matching minimizes the sum of absolute
+distances between two lists, by uncrossing inverted pairs. In each
+chain, matching its keys in order to its slots gives $F_i\le F_{i-1}$.
+\end{proof}
+
+\subsection{Displacement left by a single sort}
+Put $D_g=F(S_g\pi)$ for $1\le g\le n$. In particular,
+$D_n=F_0$ and $D_1=0$. The following estimate is related to
+\cite[Chs.~2--3]{Yu3}. We give a rank-cut proof with explicit constants.
+
+\begin{lemma}\label{lem:single}
+For a uniform permutation and $2\le g\le n$,
+\begin{equation}\label{eq:single}
+          \frac1{64}n\sqrt{ng}\le \E D_g\le\frac32 n\sqrt{ng}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a residue class $R$ of size $\ell$. For a cut $1\le t<n$,
+let $Y$ count the keys of rank at most $t$ originally in $R$ and let
+$a=|R\cap[1,t]|$. Once the class is sorted, exactly $|Y-a|$ of its slots
+disagree with the sorted array at this rank cut. A key of rank $y_j$
+in slot $j$ is counted at exactly $|y_j-j|$ cuts, so the sum over all
+classes and cuts is $D_g$. The count $Y$ is hypergeometric with
+mean $\ell t/n$ and variance at most $\ell/4$. Since
+$a$ differs from $t/g$ and $\ell-a$ differs from $(n-t)/g$ by at most
+one, their weighted difference $a-\ell t/n$ has magnitude at most one.
+The mean contribution is at most
+$1+\sqrt{\ell}/2$. Summing and using $\sum_R\sqrt{|R|}\le\sqrt{ng}$
+proves the upper bound.
+
+For the lower bound take $n/4\le t\le3n/4$. Form
+$r=\min(\ell,n-\ell)\ge\ell/2$ disjoint pairs of slots, each joining
+$R$ to its complement. Condition on the unordered ranks in each pair
+and on all unpaired entries. If $Z$ pairs straddle the cut in rank,
+then $Y-a$ has conditional law $b+\tfrac12\sum_{j=1}^{Z}\epsilon_j$
+for some constant $b$ and independent fair signs $\epsilon_j$.
+By symmetry the conditional mean absolute value is minimized at $b=0$.
+For $S$ a sum of $z$ such signs, $\E S^2=z$ and $\E S^4\le3z^2$.
+H\"older's inequality gives $\E|S|\ge\sqrt{z/3}$.
+Each pair straddles with probability $2t(n-t)/(n(n-1))\ge3/8$, whence
+\[
+   \E|Y-a|\ge\frac{\E\sqrt Z}{2\sqrt3}
+      \ge\frac{\E Z}{2\sqrt{3r}}\ge\frac{3\sqrt\ell}{16\sqrt6}.
+\]
+There are at least $n/3$ such cuts and each class has at least $n/(2g)$
+slots. Sum over these cuts and all $g$ classes to obtain the lower bound.
+\end{proof}
+
+\subsection{The running gcd}
+Set $g_0=n$ and $g_i=\gcd(h_1,\ldots,h_i)$ for $i\ge1$. The first
+gcd is $h_1$ even if $h_1$ does not divide $n$. Define
+\[
+ \G=n\sum_{i=1}^p\frac{g_{i-1}-g_i}{h_i},\qquad
+ \B=n^{3/2}\sum_{i=1}^p\frac{\sqrt{g_{i-1}}-\sqrt{g_i}}{h_i}.
+\]
+\begin{theorem}\label{th:gcd}
+Every fixed table satisfies
+\[
+                    \E X\ge\max\{\G/18,\B/128\}.
+\]
+On a single uniform input of length $n$, the probability that
+$X<\G/36$ for \emph{any} table is at most $(n-1)e^{-n/648}$.
+If $h_i\mid h_{i-1}$ for all $i\ge2$, then $\E X\le24\B$.
+\end{theorem}
+\begin{proof}
+After the first $i$ passes every key is still in its original class
+modulo $g_i$. Ordered matching in each class gives $F_i\ge D_{g_i}$.
+Hence $2X\ge W:=\sum_i w_iD_{g_{i-1}}$. For any $f$ with $f(1)=0$,
+\begin{equation}\label{eq:tel}
+       \sum_iw_i f(g_{i-1})=
+              \sum_i\frac{f(g_{i-1})-f(g_i)}{h_i}.
+\end{equation}
+Use $f(g)=\sqrt g-1$ and Lemma~\ref{lem:single} to obtain
+$\E X\ge\B/128$.
+
+Let $\|u\|_g=\min_{a\in\mathbb Z}|u-ag|$.
+Every permissible placement of the key originally at $j$ has error at
+least $\|\pi_j-j\|_g$, so $M_g:=\sum_j\|\pi_j-j\|_g\le D_g$.
+For $2\le g\le n$ each residue has probability at least
+$\floor{n/g}/n\ge1/(2g)$ under the uniform rank law. The sum of the
+circular distances from any one residue is $\floor{g^2/4}$. Hence
+\[
+   \E M_g\ \ge\ n\,\frac{\floor{g^2/4}}{2g}\ \ge\ ng/9.
+\]
+Using \eqref{eq:tel} with $f(g)=g-1$ proves $\E X\ge\G/18$.
+
+Transposing two entries changes $M_g$ by
+at most $g$. Expose $\pi$ one slot at a time. Conditional completions
+for two choices of the next key pair off by transposing the two keys,
+so each increment of the conditional-expectation martingale is bounded
+in absolute value by $g$. Azuma's inequality \cite{Azuma} gives
+\[
+   \Prob(M_g<ng/18)\le \exp\!\left(-\frac{(ng/18)^2}{2ng^2}\right)
+    =e^{-n/648}.
+\]
+A union bound over $2\le g\le n$, followed by \eqref{eq:tel}, proves the simultaneous
+assertion. The event depends only on the original permutation.
+
+For divisible gaps $g_i=h_i$ for $i\ge1$, and the output after pass $i$
+is exactly $S_{g_i}\pi$. Since $1/h_i\le2w_i$,
+\eqref{eq:upperpass} gives $X\le4W$. For $g\ge2$,
+$\sqrt g\le4(\sqrt g-1)$. Apply the upper estimate in
+\eqref{eq:single} and then \eqref{eq:tel} to get $\E X\le24\B$.
+\end{proof}
+
+For a divisibility chain $\G=\V(H)-np$. If $p\ge2$, all ratios
+except possibly the first are at least two, so $\G\ge\V(H)/3$.
+The same holds at $p=1$ for $n\ge2$. Thus the original ratio bound
+does hold on this class, in mean and with high probability.
+For $(a,1)$, we have $g_1=a$ and $w_2=1-1/a\ge1/2$.
+Using \eqref{eq:tel} gives $\E X\asymp n^2/a+n\sqrt{na}$, with an
+optimum of order $n^{5/3}$ at $a\asymp n^{1/3}$. Once $g_i=1$, the later terms in
+both $\G$ and $\B$
+vanish. We next quantify the cost that can survive this loss of
+congruence information.

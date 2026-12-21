@@ -1,0 +1,37 @@
+\section{Finite checks and reproducibility}\label{sec:checks}
+The Lean formalization proves the finite bound in Theorem~\ref{th:pass}
+and its logarithmic corollary using finite rank cuts. The formal witnesses
+for the mean and probability separations in Theorem~\ref{th:failure}
+use $r=2^k$ and $m=r^2+1$ with suffix $P(n/4)$. A rotation argument
+bounds the swap probability by $1/(d+1)$ for interior pairs, which
+suffices for separation along this subsequence.
+
+The programs in \texttt{scripts/} test the following finite instances.
+
+\begin{itemize}
+\item \texttt{\detokenize{binary_audit.py}} applies full binary chain sorts before
+the target comparison in Lemma~\ref{catalan}. For $1\le k=d+1\le12$
+it takes $n=6k$ and tests all $22{,}369{,}620$ local patterns across
+the window sizes, at three target positions and two constant exterior
+assignments. Monotonicity extends equality of the two extreme output
+pairs to all exterior assignments. At $k=12$, exactly $58{,}786$
+of $\binom{24}{12}$ median assignments cross. The program also checks
+the suffix $P(n/4)$ on all binary inputs for $5\le n\le20$.
+\item \texttt{\detokenize{displacement_audit.py}} computes same-sign distances by
+breadth-first search and checks both failures of Claim~2 for
+$5\le k\le256$.
+\item \texttt{uncertainty.py} checks \eqref{eq:rec}, \eqref{eq:local}
+and both threshold comparisons at $t=1/4,1/2,3/4$ on all $4{,}094$
+decreasing prefixes for $2\le n\le12$, including the empty prefixes.
+The $11{,}184{,}808$ binary input and prefix pairs are weighted using
+integer numerators. A separate permutation recursion checks the
+rank-cut identity and the displacement inequalities through $n=8$.
+\item \texttt{\detokenize{gcd_bounds.py}} independently checks the deterministic
+and mean estimates of Section~\ref{sec:residue} on $2{,}754{,}350$
+permutation and complete-table pairs for $2\le n\le8$. Square roots
+in the final mean comparisons are enclosed by integer bounds.
+\item \texttt{constructions.cpp} checks every permutation of the
+triangular array for $0\le d\le4$, the mark invariance in
+Lemma~\ref{entropy} through $n=10$, and additional whole-array examples.
+\end{itemize}
+The Python programs check the inequalities with integer or rational arithmetic. Run \texttt{sh scripts/check.sh} from the repository root to reproduce the checks.

@@ -3,11 +3,12 @@
 Each bit position of a Python int represents a different binary input.
 A 1 input means a low key. Sorting increasing puts the ones first.
 No random numbers, permutation sampling, local comparator scheduling,
-or code from the draft's C++ verifier is used.
+or shared verifier code is used.
 """
+
+import sys
 from fractions import Fraction
 from math import comb
-import sys
 
 
 def require(test, label):
@@ -51,14 +52,14 @@ def sorted_chains(x, gap):
 
 def run_prefix(m, d, j, variables, exterior):
     x = [exterior] * (2 * m)
-    for col in range(d+1):
-        x[j+col] = variables[2*col]
-        x[m+j+col] = variables[2*col+1]
+    for col in range(d + 1):
+        x[j + col] = variables[2 * col]
+        x[m + j + col] = variables[2 * col + 1]
     for step in range(d):
-        x = sorted_chains(x, m-step)
-    left, right = j+d, m+j
-    h = m-d
-    require(left < h and right-left == h and right+h >= 2*m, "target chain")
+        x = sorted_chains(x, m - step)
+    left, right = j + d, m + j
+    h = m - d
+    require(left < h and right - left == h and right + h >= 2 * m, "target chain")
     return x[left], x[right]
 
 
@@ -68,23 +69,22 @@ def strict_excursions(variables, full):
     eligible = full
     for a, low in enumerate(variables, 1):
         high = full ^ low
-        counts = [((v & high) | (w & low))
-                  for v, w in zip(counts+[0], [0]+counts)]
+        counts = [((v & high) | (w & low)) for v, w in zip(counts + [0], [0] + counts)]
         if a % 2 == 0 and a < len(variables):
             # Partial sum must be positive, meaning more than a/2 lows.
-            for bad in counts[:a//2+1]:
+            for bad in counts[: a // 2 + 1]:
                 eligible &= full ^ bad
-    k = len(variables)//2
-    require(counts[k].bit_count() == comb(2*k, k), "balanced input count")
+    k = len(variables) // 2
+    require(counts[k].bit_count() == comb(2 * k, k), "balanced input count")
     return eligible & counts[k], counts[k]
 
 
 def local(k):
     # With n = 6k, d=k-1, all three possible target pairs are tested.
-    m, d = 3*k, k-1
-    full, variables = inputs(2*k)
+    m, d = 3 * k, k - 1
+    full, variables = inputs(2 * k)
     event, balanced = strict_excursions(variables, full)
-    central = list(range(d, m-2*d))
+    central = list(range(d, m - 2 * d))
     require(len(central) == 3, "pair count")
     for j in central:
         a, b = run_prefix(m, d, j, variables, 0)
@@ -98,10 +98,10 @@ def local(k):
         require(crossing & (full ^ balanced) == 0, ("off-median", k, j))
         require(crossing == event, ("prefix criterion", k, j))
     hits = crossing.bit_count()
-    require(hits*k == comb(2*k-2, k-1), ("Catalan count", k))
-    probability = Fraction(hits, comb(2*k, k))
-    require(probability == Fraction(1, 4*k-2), ("probability", k))
-    print(k, 2*m, 1<<(2*k), hits, probability, flush=True)
+    require(hits * k == comb(2 * k - 2, k - 1), ("Catalan count", k))
+    probability = Fraction(hits, comb(2 * k, k))
+    require(probability == Fraction(1, 4 * k - 2), ("probability", k))
+    print(k, 2 * m, 1 << (2 * k), hits, probability, flush=True)
 
 
 def pratt():
@@ -110,48 +110,50 @@ def pratt():
     """
     total = 0
     for n in range(5, 21):
-        full, x = inputs(n)
+        _full, x = inputs(n)
         hs = set()
         u = 1
-        while 4*u < n:
+        while 4 * u < n:
             v = u
-            while 4*v < n:
+            while 4 * v < n:
                 hs.add(v)
                 v *= 3
             u *= 2
         done = set()
         for h in sorted(hs, reverse=True):
             for old in done:
-                for a in range(n-old):
-                    require((x[a+old] & ~x[a]) == 0, ("order lost", n, old, h))
-            if 12*h < n:
-                for delta in range(2*h, n, h):
-                    for a in range(n-delta):
-                        require((x[a+delta] & ~x[a]) == 0, ("distant inversion", n, h))
+                for a in range(n - old):
+                    require((x[a + old] & ~x[a]) == 0, ("order lost", n, old, h))
+            if 12 * h < n:
+                for delta in range(2 * h, n, h):
+                    for a in range(n - delta):
+                        require(
+                            (x[a + delta] & ~x[a]) == 0, ("distant inversion", n, h)
+                        )
             else:
-                require((n+h-1)//h <= 12, ("long chain", n,h))
+                require((n + h - 1) // h <= 12, ("long chain", n, h))
             for start in range(h):
                 # Binary sorting by an insertion network with dummy
                 # comparisons after the insertion has finished.
-                for right in range(start+h, n, h):
+                for right in range(start + h, n, h):
                     for a in range(right, start, -h):
-                        x[a-h], x[a] = x[a-h] | x[a], x[a-h] & x[a]
+                        x[a - h], x[a] = x[a - h] | x[a], x[a - h] & x[a]
             done.add(h)
-        for a in range(n-1):
-            require((x[a+1] & ~x[a]) == 0, ("unsorted", n))
-        total += 1<<n
+        for a in range(n - 1):
+            require((x[a + 1] & ~x[a]) == 0, ("unsorted", n))
+        total += 1 << n
     print("Suffix binary inputs checked", total)
 
 
 if __name__ == "__main__":
-    high = int(sys.argv[1]) if len(sys.argv)>1 else 12
+    high = int(sys.argv[1]) if len(sys.argv) > 1 else 12
     if not 1 <= high <= 12:
         raise SystemExit("Choose a maximum from 1 through 12.")
     print("k n binary_patterns crossing_patterns permutation_probability")
-    for k in range(1, high+1):
+    for k in range(1, high + 1):
         local(k)
-    total = sum(4**i for i in range(1,high+1))
+    total = sum(4**i for i in range(1, high + 1))
     print("Local patterns across window sizes", total)
-    print("Local pattern / position / exterior combinations", 6*total)
+    print("Local pattern / position / exterior combinations", 6 * total)
     pratt()
     print("All identities verified.")

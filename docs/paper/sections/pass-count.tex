@@ -1,0 +1,105 @@
+\section{A bound in terms of the number of passes}\label{sec:pass}
+\begin{proof}[Proof of Theorem~\ref{th:pass}]
+Put $R_i=s_{i-1}/s_i$.
+For any $k$ with $s_{k-1}\ge\sqrt n$, \eqref{eq:sbound} applies throughout the
+first $k$ passes. Partial summation and the recurrence give
+\begin{align}
+ \sum_{i=1}^k w_i s_{i-1}
+ &= \frac{s_k}{h_k}+\sum_{i=1}^k\frac{s_{i-1}-s_i}{h_i}\notag\\
+ &\ge \frac16\sum_{i=1}^k(R_i^2-1)(1-1/R_i)
+ \ \ge\ \frac16\sum_{i=1}^k(R_i-1)^2\notag\\
+ &\ge \frac k6\left((s_0/s_k)^{1/k}-1\right)^2 .
+\label{eq:rms}\end{align}
+Here $s_{i-1}/h_i=(R_i^2-1)/6$ and
+$(R_i^2-1)(1-1/R_i)=(R_i-1)^2(1+1/R_i)$.
+The last line uses the quadratic mean and the arithmetic-geometric
+mean inequality. If some $s_k\le\sqrt n$ for $1\le k\le q=p-1$,
+take the first such $k$. Then $s_0/s_k\ge\sqrt n/8$. For $z\ge1$,
+$x(z^{1/x}-1)^2$ is nonincreasing for $x>0$, by convexity of
+$(e^u-1)^2$ on $u\ge0$ and its value zero at the origin. Replacing $k$
+by $q$ thus proves the stated bound. Otherwise $s_q>\sqrt n$, and $h_p=1$ gives
+$\E X\ge\E F_q/2\ge n^{3/2}/8$. This suffices since $q\ge2$ and
+$q((\sqrt n/8)^{1/q}-1)^2\le 2\sqrt n$.
+For $p\le K\log n$, $(n/64)^{1/(2q)}$ is bounded away from one for
+large $n$, and $64^{-1/q}$ is bounded below by an absolute constant. This proves the order estimate.
+\end{proof}
+
+\begin{proposition}[A tail bound]\label{prop:prob}
+Under the hypotheses of Theorem~\ref{th:pass}, fix the table.
+For any $\lambda\ge1$ with $n\ge64\lambda^2$,
+except on an event of probability at most $p\exp(-\lambda^2/512)$,
+\[
+       X\ \ge\ \frac{nq}{96}
+          \left(\left(\frac{n}{64\lambda^2}\right)^{1/(2q)}-1\right)^2 .
+\]
+\end{proposition}
+\begin{proof}
+A transposition in the input changes each $F_i$ by at most $2n$,
+since sorting each chain contracts the sum of absolute coordinate
+differences by ordered matching. Exposing a permutation one key at
+a time gives martingale differences bounded by $2n$, by pairing
+completions with a transposition. For $s_i\ge\lambda\sqrt n$, \eqref{eq:sbound} and
+Azuma's inequality \cite{Azuma} give $\Prob(F_i<ns_i/8)\le e^{-\lambda^2/512}$.
+Apply a union bound to $i=0,\ldots,q$. Repeat the proof above with
+cutoff $\lambda\sqrt n$ and the halved constant. In the case of no crossing, $F_q/2\ge n^{3/2}\lambda/16$
+on the same event, which suffices as before.
+\end{proof}
+For instance,
+$\lambda^2=1536\log n$ gives failure probability at most $n^{-2}$
+for sufficiently large $n$. This version loses a logarithmic factor
+raised to $1/q$ for fixed $p$.
+
+\begin{corollary}[Necessary gap sizes]\label{cor:scales}
+Let $q=p-1$. For fixed $p\ge3$, if $\E X=O(n^{1+1/q})$, then
+$h_i=\Theta(n^{1-(i+1)/(2q)})$ for $1\le i\le q$. \end{corollary}
+\begin{proof}
+If $s_q\ge\sqrt n$, then $2\E X\ge\E F_q\ge ns_q/4$. Since $q\ge2$, this gives $s_q=O(\sqrt n)$, which also holds if
+$s_q<\sqrt n$. At each $i\le q$ with $s_{i-1}\ge\sqrt n$,
+$R_i=O(n^{1/(2q)})$ by \eqref{eq:rms} and \eqref{eq:sbound}.
+A crossing at $k<q$ would give
+$\sqrt n/8\le\prod_{i\le k}R_i=O(n^{k/(2q)})$, which is impossible
+for large $n$. Since $\prod_{i=1}^qR_i=s_0/s_q=\Omega(\sqrt n)$
+and each factor is $O(n^{1/(2q)})$, every $R_i$ is
+$\Theta(n^{1/(2q)})$.
+Solve $R_i^2-1=6s_{i-1}/h_i$ to obtain the gap scales.
+\end{proof}
+
+For $p=3$ the predicted cost is attainable at these gap sizes.
+For $p=4$ the stronger lower bound reported in \cite{Yu4} would rule
+out attainment of the cost in the hypothesis.
+Corollary~\ref{cor:scales} is only a necessary condition.
+
+\subsection{Tables with balanced ratios}
+For comparison, the insertion records in \cite{JLV} give a simultaneous
+probability estimate for a different class. The dependence on $n$ in
+its exceptional probability is useful even at logarithmic pass counts.
+
+\begin{proposition}\label{prop:balanced}
+Fix $K,L>0$. Except on an event of probability $e^{-\Omega(n)}$,
+every table satisfying
+\[
+ p\le K\log n,\qquad \frac1p\sum_{i=1}^p h_{i-1}/h_i\le L n^{1/p}
+\]
+has $X=\Omega_{K,L}(\V(H))$. Thus the same lower bound holds in
+expectation. The hypothesis compares the arithmetic mean of the
+ratios to their geometric mean.
+\end{proposition}
+\begin{proof}
+For a fixed table, record the number of positions crossed by each
+inserted key, with zero for each chain head. The $np$ records recover
+the input by reversing the insertions from the sorted order. Therefore
+at most $\binom{np+s}{np}$ permutations have $X\le s$. By the binomial
+theorem the logarithm of this number is at most $np f(s/(np))$, where
+$f(x)=(1+x)\log(1+x)-x\log x$ for $x>0$ and $f(0)=0$.
+
+Put $u=n^{1/p}\ge e^{1/K}$. Choose $\eta>0$ so small that
+$D(u)=\log u-f(\eta u)$ is positive at $e^{1/K}$ and
+$\log(1/\eta)-1>3$. The function $D$ increases, since
+$\eta\log(1+1/(\eta u))<1/u$, and has limit $\log(1/\eta)-1$.
+Thus $pD(u)\ge3$ uniformly for large $n$. Its positive minimum
+handles all sufficiently large $p$, and for the remaining finitely
+many $p$ we have $u\to\infty$. Taking $s=\floor{\eta npu}$ and using
+$n!\ge(n/e)^n$ gives $\Prob\{X\le s\}\le e^{-2n}$ for each table.
+There are fewer than $2^n$ tables. A union bound and
+$\V(H)\le L npu$ finish the proof.
+\end{proof}

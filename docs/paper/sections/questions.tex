@@ -1,0 +1,35 @@
+\section{Questions left by the bounds}\label{sec:questions}
+The counterexamples use a growing number of gaps and many adjacent
+ratios tending to one. Divisibility leaves a constraint on where each
+key can move. Large separated gaps leave many uncertain positions
+at a threshold. Neither mechanism covers every table.
+
+\begin{question}
+For each $\delta>0$, does $h_{i-1}/h_i\ge1+\delta$ for all $i$
+imply $\E X=\Omega_\delta(\V(H))$?
+\end{question}
+Proposition~\ref{prop:separated} proves this when
+$h_{p-1}\ge c\sqrt n$. In the remaining range the loss
+$\sqrt{nt(1-t)/2}$ in \eqref{eq:int} can match the uncertainty
+lower bound. A proof based on fixed rank cuts would have to accommodate
+the dependence created by conditioning on the number of low keys.
+
+\begin{question}
+For each fixed $p\ge4$, is there a constant $c_p>0$ such that
+$\E X\ge c_p\V(H)$ for all sufficiently large $n$ and all $p$-pass
+tables?
+\end{question}
+The counterexamples to Claim~2 use three passes, where the desired
+conclusion nevertheless holds. A failure of a displacement encoding
+therefore cannot settle this question. A family violating the proposed
+estimate would, by Theorem~\ref{th:pass}, need a sum of ratios growing
+faster than $n^{1/(p-1)}$ along some subsequence.
+
+\enlargethispage{1.2\baselineskip}
+\begin{question}
+What is the optimal mean exchange exponent for fixed $p\ge5$?
+\end{question}
+\nopagebreak[4]
+For five passes, an $O(n^{5/4})$ mean would require gaps of
+orders $n^{3/4},n^{5/8},n^{1/2},n^{3/8},1$. Can their arithmetic
+be chosen to attain this cost?

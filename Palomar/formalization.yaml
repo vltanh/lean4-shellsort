@@ -1,0 +1,270 @@
+version: "v0.4"
+
+project:
+  name: Exchange bounds for average-case Shellsort
+  description: >-
+    A Shellsort pass sorts each residue class of positions modulo its gap.
+    Its exchanges count the inversions within these chains. Fix a strictly
+    decreasing table of positive gaps below n ending at one before drawing
+    a uniform permutation. The proposed lower scale of Vitányi (2018) is n
+    times the sum of successive gap ratios, starting from n. At arbitrarily
+    large even sizes the mean can be smaller than any prescribed positive
+    fraction of this scale, even with largest gap n/2 and every ratio at
+    most two. The probability of reaching any fixed positive fraction can
+    be arbitrarily small. Another family gives separation on every input.
+    A cycle and a transposition exhibit the obstructions to shortest
+    same-sign representations of key displacement.
+
+
+    For every such table with p ≥ 3 passes and n ≥ 64, writing q = p − 1,
+    the mean is at least (nq/48)((n/64)^(1/(2q)) − 1)^2. For n ≥ 4096,
+    K > 0 and p ≤ K ln n this gives np n^(1/q) / (6144(4K+1)^2).
+    The proof bounds how far a binary chain sort can reduce the sum of
+    the marginal variances of threshold indicators.
+  authors:
+    - The-Anh Vu-Le
+  responsible_maintainers:
+    - name: The-Anh Vu-Le
+      github: vltanh
+  license: Apache-2.0
+
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: ["68P10", "68Q25", "60C05", "05A05"]
+
+sources:
+  - title: A counterexample and new exchange bounds for average-case Shellsort
+    type: manuscript
+    location: docs/paper/main.pdf
+    relationship: formalizes
+    note: >-
+      The manuscript dated 19 December 2026 states the ratio separations,
+      the examples concerning Claim 2, the lower recurrence and the pass
+      bound. The formal scope of Theorem 1.1 is a subsequence consequence.
+      The manuscript has no author byline.
+  - title: On the average-case complexity of Shellsort
+    authors: [Paul Vitányi]
+    type: article
+    location: https://doi.org/10.1002/rsa.20737
+    relationship: background
+    note: >-
+      Section 3, Theorem 1 gives the disputed inversion bound. Definition 1
+      and Claim 2(i) and (ii) specify the displacement tests.
+  - title: A lower bound on the average-case complexity of Shellsort
+    authors: [Tao Jiang, Ming Li, Paul Vitányi]
+    type: article
+    location: https://doi.org/10.1145/355483.355488
+    relationship: background
+    note: Theorem 2 gives the encoding bound for comparison with the pass exponent.
+  - title: Shellsort and Sorting Networks
+    authors: [Vaughan R. Pratt]
+    type: technical report
+    location: Stanford University, STAN-CS-72-260, 1972
+    relationship: background
+    note: The proof uses products of powers of two and three with the cutoff 4h < n.
+  - title: "Average-Case Shellsort: Pass-Comparison Tradeoffs and Deterministic Construction"
+    authors: [Wei Pang]
+    type: preprint
+    location: https://arxiv.org/abs/2612.04763
+    relationship: background
+    note: >-
+      Lemmas 5.3 and 5.4 motivate thresholding and the monotone marginals.
+      The library proves its own finite coupling and lower recurrence.
+  - title: Correlation inequalities on some partially ordered sets
+    authors: [C. M. Fortuin, P. W. Kasteleyn, J. Ginibre]
+    type: article
+    location: https://doi.org/10.1007/BF01651330
+    relationship: background
+    note: Mathlib's FKG theorem gives association on the finite lattice.
+  - title: On the distance between convex-ordered random variables, with applications
+    authors: [Michael V. Boutsikas, Eutichia Vaggelatou]
+    type: article
+    location: https://doi.org/10.1239/aap/1025131222
+    relationship: background
+    note: Corollary 14 covers the convex order comparison proved here for bits by induction.
+  - title: Shellsort with O(n log n) Average-Case Complexity
+    authors: [Cheng Du, Zongqi Wan]
+    type: preprint
+    location: https://arxiv.org/abs/2611.27671
+    relationship: background
+    note: >-
+      The manuscript uses the pointwise upper construction for Theorem 9.1 and
+      Corollary 9.4. The Lean exchange bounds are independent of it.
+
+related_formalizations:
+  - id: https://github.com/rajathgadagkar/algorithms-lean/blob/main/theorems/76-shell-sort-h-sorting/Theorem.lean
+    relationship: independent
+    note: List-based preservation of earlier gap orders, compared with the order-statistic proof.
+  - id: https://github.com/EternalYMZ/Chain-displacement-in-Shellsort
+    relationship: independent
+    note: Shift counts, chain inversions and physical displacement. This library counts inversion pairs.
+  - id: https://github.com/EternalYMZ/Optimal-mean-comparisons-in-Shellsort
+    relationship: independent
+    note: Unrestricted comparison optimum over tables. Here the exchange estimate holds per table.
+  - id: https://github.com/EternalYMZ/Optimal-mean-costs-of-three-pass-Shellsort
+    relationship: independent
+    note: Sharp optimization of three-pass tables. The lower bound here applies across pass counts.
+  - id: https://github.com/Nannde/shellsort-three-pass-optimality
+    relationship: independent
+    note: Localization of three-pass minimizers and their comparison coefficient.
+  - id: https://github.com/EternalYMZ/Three-pass-Shellsort-inversion-error
+    relationship: independent
+    note: Final-pass inversion identities for the three-pass problem.
+  - id: https://github.com/EternalYMZ/Four-pass-Shellsort-bounds
+    relationship: independent
+    note: Special four-pass results with separate analytical asymptotics.
+  - id: https://github.com/EternalYMZ/Four-pass-Shellsort-reachability
+    relationship: independent
+    note: Slot potentials and checkpoint bounds for fixed-length schedules.
+  - id: https://github.com/EternalYMZ/Rank-windows-in-Shellsort
+    relationship: independent
+    note: Conditional next-pass bounds under restrictions on prefix influence.
+  - id: https://github.com/EternalYMZ/Two-large-gaps-in-Shellsort
+    relationship: independent
+    note: Optimal comparison costs when both nonunit gaps are at least half the input length.
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000011&version=1
+    relationship: independent
+    note: Okechukwu studies size and depth of networks with complete passes.
+
+status:
+  scope: >-
+    The formalization covers order preservation, inversion counts, the
+    all-input construction, the mean and probability separations at
+    arbitrarily large even sizes, the Claim 2 examples, the binary lower
+    recurrence and Theorem 1.2 with an explicit logarithmic constant.
+    The mean ranges over all permutations. Comparisons, exact Catalan
+    probabilities, the all-even asymptotic rate, the infinite set of gaps,
+    running-gcd estimates, the fixed-table concentration theorem, necessary
+    gap sizes, balanced ratios, the three-pass formula, reachability and
+    prescribed-pass optima belong to the manuscript. The numerical checks
+    cover finite cases. Historical bounds are included for context.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: Codex CLI 0.178.0
+      tool_setup: >-
+        Lean 4.37.1, Mathlib, Python, C++17 and pdfLaTeX, using
+        vltanh/formalize-math-paper 4.8.1 for integration and review.
+        Separate automated reviews covered statements and prior work.
+      cost:
+        wall_time: not tracked across the original development
+        spend_usd: not tracked
+        hardware: local machine
+      prompting_notes: Preserve the mathematical claims and distinguish Lean coverage from the paper.
+  spend_usd: not tracked
+  notes: >-
+    The manuscript and proofs come from the repository's research branch.
+    Automation for the integration covered the toolchain port, formal
+    consequences, checks and documentation. See docs/CREDITS.md.
+
+fidelity:
+  divergences: >-
+    Positions start at zero. The main cost sums within-chain inversions.
+    The executable list trace implements insertion separately on twenty
+    keys. The arithmetic statements quantify over every k ≥ 5. The
+    all-input family uses square powers of two. The near-half family
+    uses r = 2^k, m = r² + 1, n = 2m and a Pratt suffix with 4h < n.
+    Rotation bounds the interior swap probability by 1/(d+1), sufficient
+    for separation along unbounded sizes. Theorem 1.1 uses all sufficiently
+    large even sizes and the exact probability 1/(4d+2). The formal tail
+    statement is the small upper-tail consequence of the separation,
+    distinct from the lower-tail estimate in Proposition 6.1.
+    Lemma 5.1 uses monotone bits on a uniform finite distributive lattice,
+    a quartic estimate and interleaving of residue classes. Theorem 1.2
+    uses a finite sum over central rank cuts and a fluctuation allowance
+    in place of the continuous displacement integral.
+review:
+  status: agent-reviewed
+  reviewers:
+    - GPT-6, formal statements and quantifiers against the manuscript
+    - GPT-6, literature and related formalizations
+  notes: Automated review of scope and sources. No independent human review is claimed.
+
+alignment:
+  namespace: ShellsortChallenge
+  statements:
+    - source: "§3.1, chain order statistics"
+      lean: ShellsortChallenge.cut
+      module: Palomar.Solution
+      status: proved
+      note: The score test selects exactly the keys at or below a threshold after sorting.
+    - source: "Lemma 3.1, order preservation"
+      lean: ShellsortChallenge.preserve
+      module: Palomar.Solution
+      status: proved
+      note: An earlier gap order survives a later sort.
+    - source: "§1, equation (1.1)"
+      lean: ShellsortChallenge.pairs_card
+      module: Palomar.Solution
+      status: proved
+      note: One pass counts precisely the inverted pairs of indices in a common residue class.
+    - source: "§3.1, equation (3.1)"
+      lean: ShellsortChallenge.counterexample
+      module: Palomar.Solution
+      status: proved
+      note: For any M and N, some n ≥ N and one table give MX < np on every input.
+    - source: "§3.1, ratio scale"
+      lean: ShellsortChallenge.mean_separation
+      module: Palomar.Solution
+      status: proved
+      note: One table gives separation from the ratio scale on every nonempty finite sample.
+    - source: "Theorem 1.1, ratio condition"
+      lean: ShellsortChallenge.adjacent
+      module: Palomar.Solution
+      status: proved
+      note: Density and descent bound adjacent ratios, including the initial ratio from 2m.
+    - source: "Theorem 1.1, mean separation along a subsequence"
+      lean: ShellsortChallenge.half_separation
+      module: Palomar.Solution
+      status: proved
+      note: For any c > 0 some arbitrarily large even sizes have mean below c times the scale.
+    - source: "Theorem 1.1, probability separation along a subsequence"
+      lean: ShellsortChallenge.half_tail
+      module: Palomar.Solution
+      status: proved
+      note: The probability of reaching a fixed fraction of the scale can be arbitrarily small.
+    - source: "Lemma 5.1"
+      lean: ShellsortChallenge.lower_recurrence
+      module: Palomar.Solution
+      status: proved
+      note: A binary pass limits the decrease in the sum of marginal variances.
+    - source: "Theorem 1.2, equation (1.2)"
+      lean: ShellsortChallenge.lower_bound
+      module: Palomar.Solution
+      status: proved
+      note: Finite lower bound for the mean over all input permutations.
+    - source: "Theorem 1.2, logarithmic corollary"
+      lean: ShellsortChallenge.lower_log
+      module: Palomar.Solution
+      status: proved
+      note: Uniform lower bound for logarithmically many passes with an explicit constant.
+    - source: "§3.4, Claim 2 (i)"
+      lean: ShellsortChallenge.exchange_trace
+      module: Palomar.Solution
+      status: proved
+      note: The cycle sorts with one exchange at gap 8, one at gap 5 and none at gap 1.
+    - source: "§3.4, Claim 2 (i) and (ii)"
+      lean: ShellsortChallenge.distances
+      module: Palomar.Solution
+      status: proved
+      note: Nonzero displacements of the cycle and the transposition on twenty keys.
+    - source: "§3.4, Claim 2 (i)"
+      lean: ShellsortChallenge.cycle_lengths
+      module: Palomar.Solution
+      status: proved
+      note: Shortest lengths of the same-sign sums for the cycle displacements.
+    - source: "§3.4, Claim 2 (i)"
+      lean: ShellsortChallenge.claim_i_fails
+      module: Palomar.Solution
+      status: proved
+      note: The shortest lengths sum to more than twice the actual exchange count.
+    - source: "§3.4, Claim 2 (ii)"
+      lean: ShellsortChallenge.unique_shortest
+      module: Palomar.Solution
+      status: proved
+      note: The shortest sum for 2k uses k twice, exceeding the strict coefficient limit.

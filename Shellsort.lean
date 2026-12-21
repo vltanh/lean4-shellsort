@@ -1,3 +1,5 @@
-import Shellsort.Claim
-import Shellsort.Separation
-import Shellsort.Refinement
+module
+
+public import Shellsort.Claim
+public import Shellsort.Separation
+public import Shellsort.Refinement

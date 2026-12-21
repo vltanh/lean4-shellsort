@@ -1,0 +1,137 @@
+\section{Introduction}\label{sec:intro}
+A Shellsort pass of gap $h$ insertion-sorts each chain of positions
+congruent modulo $h$. Can a complete $p$-pass Shellsort average $o(n)$
+exchanges per pass, even if each pass makes at least $n/2$ comparisons
+between keys? Vit\'anyi's ratio bound would rule this out.
+
+Fix integers $n=h_0>h_1>\cdots>h_p=1$ before drawing a uniform
+permutation of $n$ distinct ranks. Only $h_1,\ldots,h_p$ are executed. Write $X_i$ for the number of inversions within
+the $h_i$-chains on entry to pass $i$. In straight insertion sort this
+is exactly the number of successful shifts of preceding keys, or,
+equivalently, adjacent exchanges within the chains. Put
+\begin{equation}\label{eq:V}
+             X=\sum_{i=1}^p X_i,\qquad
+             \V(H)=n\sum_{i=1}^p\frac{h_{i-1}}{h_i},
+             \qquad H=(h_1,\ldots,h_p).
+\end{equation}
+Vit\'anyi \cite[Theorem~1]{V} asserts $\E X=\Omega(\V(H))$ and gives
+the corresponding lower bound with probability tending to one.
+The cost is specified in \cite[Section~3, equation (1)]{V}. The theorem
+allows the number of passes to grow, as illustrated by its application
+to Pratt's table in \cite[Corollary~3]{V}.
+
+The issue is visible in the inequality $\V(H)\ge np$. A long block
+of gaps near $n$ can inspect very few pairs. More surprisingly, a block
+near $n/2$ can inspect linearly many pairs on every pass and exchange
+a rapidly decreasing fraction of them. This second phenomenon persists
+when the table comes from truncating a single infinite set of gaps.
+
+\begin{theorem}[Failure of the ratio bound]\label{th:failure}
+For all sufficiently large even $n$, there is an explicit table with
+$h_1=n/2$, $p\sim\sqrt n$ and all successive ratios at most two, including
+$h_0/h_1$, such that
+\[
+  \V(H)=\Theta(n^{3/2}),\qquad \E X=O(n\log^2 n),\qquad
+  \Prob\{X\ge c\V(H)\}\longrightarrow0\quad (c>0).
+\]
+\end{theorem}
+
+\noindent
+Every pass makes at least $n/2$ key comparisons. The table starts with
+$\floor{\sqrt n}$ consecutive gaps from $n/2$ downwards, then uses all
+smaller gaps of the form $2^a3^b$.
+
+A shorter disproof with no restriction on the gaps works on every input
+(Section~\ref{sec:counter}). We also show directly why the same-sign
+representations used in \cite[Claim~2]{V} can fail. The representation
+may require many more steps than a path that reverses direction.
+
+\subsection{A lower bound without arithmetic restrictions}
+Let $\log$ denote the natural logarithm. Constants with a subscript
+may depend on that parameter. Each asymptotic bound is uniform over
+the specified tables.
+\begin{theorem}[Pass count]\label{th:pass}
+For $n\ge64$, $p\ge3$ and $q=p-1$,
+\begin{equation}\label{eq:main}
+ \E X\ \ge\ \frac{nq}{48}
+ \left(\left(\frac n{64}\right)^{1/(2q)}-1\right)^2 .
+\end{equation}
+In particular, for fixed $K>0$ and $3\le p\le K\log n$,
+\[
+                  \E X=\Omega_K\!\left(np\,n^{1/(p-1)}\right).
+\]
+\end{theorem}
+For example, the five-pass exponent is $5/4$, compared with $6/5$
+from the general counting argument of Jiang, Li and Vit\'anyi
+\cite{JLV}. At $p\asymp\log n$ both scales have order $n\log n$.
+We give a tail bound and necessary gap sizes for attaining the new
+scale in Section~\ref{sec:pass}.
+
+The proof tracks one threshold at a time. Mark a key when its value is
+at most $t$. An $h$-pass packs the marks at the start of each chain.
+Two independent inputs therefore disagree after the pass in exactly
+the sum of the absolute differences of their chain counts. We show that
+the sum $U$ of the marginal variances of the marks satisfies
+\[
+                     U_{\rm after}\ge
+                     \frac{U_{\rm before}}{\sqrt{1+6U_{\rm before}/h}}.
+\]
+Integration over thresholds gives residual rank displacement. Positive
+weights on successive displacements then charge each exchange at most
+twice. This approach continues to give information after the greatest
+common divisor of the gaps already used has reached one.
+
+\subsection{Bounds for individual tables}
+For nonnegative quantities, $A\asymp B$ means $A=\Theta(B)$.
+\begin{theorem}[Three passes]\label{th:three}
+For $n>a>b>1$, set $d=\gcd(a,b)$. Uniformly over $H=(a,b,1)$,
+\begin{equation}\label{eq:three}
+ \E X\asymp n\left(\frac n a+\frac{\sqrt{na}}b
+               +\sqrt{b\sqrt{na}}+\sqrt{nd}\right).
+\end{equation}
+\end{theorem}
+The same estimate holds for the expected number of key comparisons.
+For example, with $n=2m$ the table $(m,m-1,1)$ has quadratic mean
+cost although the first two gaps are coprime. The third term of
+\eqref{eq:three} detects this cost. The last term measures the effect
+of residual congruence classes.
+
+For longer tables we obtain two further estimates. A bound based on
+the running gcd holds simultaneously over all tables with exponentially
+high probability (Section~\ref{sec:residue}). A second bound uses the
+set of input positions capable of influencing each chain
+(Section~\ref{sec:reach}). In particular, start with a table in which
+each gap divides its predecessor after the first pass. Insert a bounded
+number of arbitrary gaps of size at least $cn$ for fixed $c>0$, preserving
+strict decrease. Then
+\begin{equation}\label{eq:chainIntro}
+                 \E X\asymp n^{3/2}\sum_{i=1}^p
+                           \frac{\sqrt{h_{i-1}}}{h_i},
+\end{equation}
+with constants depending only on $c$ and the number of insertions.
+The ratio bound follows for this class and, by
+Theorem~\ref{th:three}, for all tables of at most three passes.
+
+\subsection{Comparisons and exchanges}
+Let $C_i$ count comparisons of two keys, including a failed comparison
+that stops an insertion. We charge no comparison for reaching a chain
+head. Write $C=\sum_i C_i$. On every input,
+\begin{equation}\label{eq:cost}
+     n-h_i\le C_i\le n-h_i+X_i,\qquad X_i\le C_i .
+\end{equation}
+There are $n-h_i$ insertions after chain heads. Each needs at least one
+comparison and at most one unsuccessful comparison. For $h_i\ge n/2$
+there are only pairs and singletons, so $C_i=n-h_i$ exactly.
+In particular, for a large prescribed number of passes the sum of the
+minimum comparison costs can itself be the main term.
+
+Let $\mc(n,p)$ be the minimum of $\E C$ over tables of \emph{exactly}
+$p$ passes. In Section~\ref{sec:comparison} we prove
+\[
+          \mc(n,p)=\frac{p(p+1)}2+\Theta(n\log n),
+          \qquad K_0\log n\le p\le n/2
+\]
+for some absolute $K_0$. This part uses a recent pointwise upper bound
+of Du and Wan \cite{DW} for the construction. The disproof of
+\cite[Theorem~1]{V} and all the lower bounds in this paper are
+independent of that upper bound.

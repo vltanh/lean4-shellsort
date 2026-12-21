@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 270" role="img" aria-labelledby="title desc">
+  <title id="title">Motion of the displaced keys on the twenty-key input</title>
+  <desc id="desc">At gap eight, keys eight and five swap. At gap five, keys five and zero swap. Key five moves from slot eight to zero to five, reversing direction. The last pass makes no exchanges.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; fill: #21354a; font-size: 17px }
+    .label { font-size: 15px; font-weight: 600; fill: #42576d }
+    .key { fill: white; text-anchor: middle; font-size: 18px; font-weight: bold }
+    .number { font-size: 15px; text-anchor: middle; fill: #42576d }
+    .teal { fill: #00786c }
+    .orange { fill: #b4440d }
+    .blue { fill: #2959a6 }
+  </style>
+  <rect width="840" height="270" rx="12" fill="#f6f9fc"/>
+  <g stroke="#dae3eb" stroke-width="1.5" stroke-dasharray="3 5">
+    <path d="M186 43V248 M251 43V248 M316 43V248 M381 43V248 M446 43V248 M511 43V248 M576 43V248 M641 43V248 M706 43V248"/>
+  </g>
+  <text x="24" y="31" class="label">Position</text>
+  <g class="number">
+    <text x="186" y="31" class="number">0</text><text x="251" y="31" class="number">1</text>
+    <text x="316" y="31" class="number">2</text><text x="381" y="31" class="number">3</text>
+    <text x="446" y="31" class="number">4</text><text x="511" y="31" class="number">5</text>
+    <text x="576" y="31" class="number">6</text><text x="641" y="31" class="number">7</text>
+    <text x="706" y="31" class="number">8</text><text x="779" y="31" class="number">… 19</text>
+  </g>
+  <g class="label">
+    <text x="24" y="75">Input</text>
+    <text x="24" y="155">After gap 8</text>
+    <text x="24" y="235">After gap 5</text>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path stroke="#2959a6" d="M186 69 C186 110 706 110 706 149 V229"/>
+    <path stroke="#00786c" d="M511 69 V149 C511 190 186 188 186 229"/>
+    <path stroke="#f6f9fc" stroke-width="10" d="M706 69 C706 110 186 110 186 149 S511 188 511 229"/>
+    <path stroke="#b4440d" d="M706 69 C706 110 186 110 186 149 S511 188 511 229"/>
+  </g>
+  <g class="blue">
+    <circle r="20" cx="186" cy="69"/><circle r="20" cx="706" cy="149"/><circle r="20" cx="706" cy="229"/>
+  </g>
+  <g class="teal">
+    <circle r="20" cx="511" cy="69"/><circle r="20" cx="511" cy="149"/><circle r="20" cx="186" cy="229"/>
+  </g>
+  <g class="orange">
+    <circle r="20" cx="706" cy="69"/><circle r="20" cx="186" cy="149"/><circle r="20" cx="511" cy="229"/>
+  </g>
+  <g>
+    <text class="key" x="186" y="75">8</text><text class="key" x="511" y="75">0</text><text class="key" x="706" y="75">5</text>
+    <text class="key" x="186" y="155">5</text><text class="key" x="511" y="155">0</text><text class="key" x="706" y="155">8</text>
+    <text class="key" x="186" y="235">0</text><text class="key" x="511" y="235">5</text><text class="key" x="706" y="235">8</text>
+  </g>
+</svg>

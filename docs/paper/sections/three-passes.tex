@@ -1,0 +1,65 @@
+\section{Uniform estimates for three passes}\label{sec:three}
+\begin{proof}[Proof of Theorem~\ref{th:three}]
+Write $A=\sqrt{na}$ and $B=\sqrt{bA}$.
+By \eqref{eq:charge}, $2X\ge\max(F_0/a,F_1/b)$. Lemma~\ref{lem:single}
+with $g=n,a$ gives $\E X=\Omega(n(n/a+A/b))$.
+The first two passes preserve the original classes modulo $d$. Ordered
+matching within each class minimizes displacement. Thus $F_2\ge F(S_d\pi)$,
+giving the $\sqrt{nd}$ term for $d\ge2$. Theorem~\ref{th:pass} gives $\Omega(n^{3/2})$
+even when $d=1$. Finally $s_1\asymp A$ and $s_2\asymp B$ because
+$b<a\le A$. If $s_2\ge\sqrt n$ use \eqref{eq:sbound} and $2X\ge F_2$. Otherwise
+$B=O(\sqrt n)$ is already covered.
+
+\smallskip
+\noindent\emph{Upper estimate.} The first pass costs $O(n^2/a)$. By \eqref{eq:upperpass}, the second costs at most $(F_1+F_2)/b\le2F_1/b$,
+and the last at most $F_2$. It remains to bound $\E F_2$.
+
+At fixed threshold, the counts $K_s$ of low keys in the $a$-chains are
+independent. Let $N_r$ be the low count in a $b$-chain after the first
+pass. If a single $K_s$ is replaced by a copy $K_s'$, the changed
+$J_s=|K_s-K_s'|$ consecutive chain slots cycle through $b/d$ residues.
+Their squared count changes therefore sum to at most $J_s(1+J_s d/b)$.
+To see this, write the changes in absolute value as $c_r$.
+They sum to $J_s$ and each is at most $1+J_s d/b$. For each fixed $r$,
+$N_r$ is a sum of independent contributions, one function of each
+$K_s$. The variance of a contribution is half its mean square difference
+from an independent copy. Hence
+\[
+ \sum_r\operatorname{Var} N_r\le\tfrac12\sum_s\E(J_s+J_s^2 d/b)
+       =O(A+nd/b),
+\]
+as $\sum_s\E J_s^2\le n/2$ and $\sum_s\E J_s\le\sqrt{an/2}$.
+Thus $U_2(t)\le\sqrt{b\sum_r\operatorname{Var}N_r/2}$ by Cauchy--Schwarz
+applied to $\tfrac12\sum_r\E|N_r-N_r'|$. In particular $U_2(t)=O(B+\sqrt{nd})$
+uniformly in $t$. Equation~\eqref{eq:int} gives
+$\E F_2=O(n(B+\sqrt{nd}))$, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:opt3}
+A family of three-pass tables $(a,b,1)$ has mean cost
+$\Theta(n^{3/2})$, for either exchanges or key comparisons, if and only if
+\[
+           a\asymp\sqrt n,\qquad b\asymp n^{1/4},\qquad
+           \gcd(a,b)=O(1).
+\]
+\end{corollary}
+\begin{proof}
+Necessity follows from Corollary~\ref{cor:scales} and the last term
+of \eqref{eq:three}. Substitution gives sufficiency. The counts
+differ by at most $3n$ by \eqref{eq:cost}.
+\end{proof}
+For example, one can take $(a,b)=(k^2+1,k)$ with
+$k=\floor{n^{1/4}}$ as in \cite{Yu3}. The formula also covers the
+opposite extreme $a\asymp b\asymp n$, where the third term inside
+the parentheses in \eqref{eq:three} has order $n$.
+
+\begin{corollary}\label{cor:few}
+The estimate $\E X=\Omega(\V(H))$ holds for all tables of at most
+three passes.
+\end{corollary}
+\begin{proof}
+For three passes $\sqrt{na}\ge a$ and $\sqrt{b\sqrt{na}}\ge b$.
+The first three terms of \eqref{eq:three} therefore cover the three
+ratios. Every two-pass table is a divisibility chain. For one pass
+$\E X=n(n-1)/4$.
+\end{proof}
